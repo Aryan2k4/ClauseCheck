@@ -1,0 +1,64 @@
+name: clausecheck-campus
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17-bookworm
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: campus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python configure.py}
+      CC_DB_PASSWORD: ${CC_DB_PASSWORD:?Run python configure.py}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d campus"]
+      interval: 3s
+      timeout: 3s
+      retries: 35
+    volumes:
+      - campusdata:/var/lib/postgresql/data
+      - ./deploy/initialize.sh:/docker-entrypoint-initdb.d/01-campus.sh:ro
+  redis:
+    image: redis:7-alpine
+    environment:
+      REDIS_PASS: ${CC_REDIS_PASSWORD:?Run python configure.py}
+    command: ["sh","-ec","exec redis-server --requirepass \"$$REDIS_PASS\" --save '' --appendonly no --maxmemory 64mb --maxmemory-policy allkeys-lru"]
+    healthcheck:
+      test: ["CMD-SHELL","REDISCLI_AUTH=$$REDIS_PASS redis-cli ping | grep PONG"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      CC_DATABASE_URL: postgresql+psycopg://campus_app:${CC_DB_PASSWORD}@db/campus
+      CC_ADMIN_EMAIL: ${CC_ADMIN_EMAIL:?Run python configure.py}
+      CC_ADMIN_PASSWORD: ${CC_ADMIN_PASSWORD:?Run python configure.py}
+      CC_ADMIN_TOKEN: ${CC_ADMIN_TOKEN:-}
+      CC_ORIGIN: ${CC_ORIGIN:-https://localhost:8771}
+      CC_SEED_DEMO: ${CC_SEED_DEMO:-0}
+      CC_THREADS: ${CC_THREADS:-2}
+      CC_SESSION_SECONDS: ${CC_SESSION_SECONDS:-28800}
+      CC_LOGIN_LIMIT: ${CC_LOGIN_LIMIT:-8}
+      CC_QUERIES_PER_MINUTE: ${CC_QUERIES_PER_MINUTE:-30}
+      CC_REDIS_URL: redis://:${CC_REDIS_PASSWORD}@redis:6379/0
+    ports:
+      - "127.0.0.1:${CC_PORT:-8771}:8000"
+    volumes:
+      - certificates:/data
+    healthcheck:
+      test: ["CMD","python","-c","import ssl,urllib.request; urllib.request.urlopen('https://localhost:8000/api/health',context=ssl.create_default_context(cafile='/data/local.crt'),timeout=4)"]
+      interval: 8s
+      timeout: 6s
+      start_period: 60s
+      retries: 15
+    cap_drop: ["ALL"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,noexec,nosuid
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  campusdata: {}
+  certificates: {}

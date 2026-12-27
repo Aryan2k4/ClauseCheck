@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="book" viewBox="0 0 68 56">
+<g stroke="#243e73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65">
+<path fill="#799df6" d="M9 34l18-6 34 5-1 10-18 9L9 45q-6-5 0-11Z"/>
+<path fill="#fff4da" d="M42 44l17-8q-1 4 0 6l-17 8Z"/>
+<path fill="#c0d7ff" d="M9 34l19-7 33 6-19 10Z"/>
+<path stroke="white" d="M15 38v6m4-5v6m14-3v5"/>
+<path fill="#f89c83" d="M13 24l16-6 31 3-1 10-15 8-31-6q-5-4 0-9Z"/>
+<path fill="#fff5d6" d="M44 32l15-8q-1 3 0 6l-15 7Z"/>
+<path fill="#ffd4b8" d="M13 24l16-7 31 4-16 10Z"/>
+<path fill="#5485f4" d="M7 12l22-7 28 5-1 10-19 9-30-6q-6-5 0-11Z"/>
+<path fill="#adc9fc" d="M7 12l20-8 30 6-20 9Z"/>
+<path fill="#fff7df" d="M37 21l19-9q-2 4 0 7l-19 9Z"/>
+<path stroke="#fff" d="M13 16v5m4-4v5m13-2v4"/>
+<path fill="#f96f67" d="M44 21l5-2v11l-3-2-2 4Z"/>
+<path stroke="#f8fdff" d="M22 11l13 2.5"/>
+</g></symbol>
+<symbol id="case" viewBox="0 0 68 56">
+<g stroke="#493876" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-9 34 31)">
+<rect x="23" y="5" width="22" height="16" rx="6" fill="#e9c18a"/>
+<rect x="27" y="9" width="14" height="11" rx="3" fill="#fff4eb"/>
+<rect x="7" y="16" width="55" height="33" rx="6" fill="#9272dc"/>
+<rect x="6" y="15" width="51" height="34" rx="5" fill="#ba9af2"/>
+<path fill="#dac6ff" d="M6 21q0-6 5-6h41q5 0 5 6v8q-25 12-51 0Z"/>
+<path stroke="#8764bc" d="M14 38v5m35-5v5M10 26v-5h38"/>
+<rect x="26" y="29" width="11" height="10" rx="2" fill="#ffd183"/>
+<path d="M30 34h3"/>
+</g></symbol>
+<symbol id="camera" viewBox="0 0 68 56">
+<g stroke="#593d38" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(8 34 30)">
+<rect x="12" y="10" width="10" height="8" rx="2" fill="#f9a864"/>
+<path fill="#fbce89" d="M6 20q0-5 5-5h13l4-8h15l5 8h9q5 0 5 5v22q0 5-5 5H11q-5 0-5-5Z"/>
+<path fill="#f29953" d="M6 24h56v18q0 5-5 5H11q-5 0-5-5Z"/>
+<path fill="#ffefd2" d="M30 16l2-5h9l2 5Z"/>
+<circle cx="36" cy="32" r="17" fill="#fff5d7"/>
+<circle cx="36" cy="32" r="12.5" fill="#6687b3"/>
+<circle cx="36" cy="32" r="7.5" fill="#304374"/>
+<circle cx="32.5" cy="28.5" r="3.8" fill="white" stroke="none"/>
+<path d="M12 30v10m44-20h-4"/>
+</g></symbol>
+<symbol id="paper" viewBox="0 0 68 56">
+<g stroke="#21585a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-9 32 28)">
+<rect x="11" y="5" width="38" height="47" rx="4" fill="#64c6ae"/>
+<rect x="15" y="9" width="30" height="39" rx="1.8" fill="#fffced"/>
+<path fill="#a9f5d9" d="M21 6h5a4 4 0 0 1 8 0h5v6H21Z"/>
+<path d="m19 20 2 2 4-5m-6 12 2 2 4-5m-6 12 2 2 4-5" stroke="#139f86" stroke-width="2.6"/>
+<path d="M29 20h11m-11 9h11m-11 9h7"/>
+<path fill="#ffbe64" d="m38 41 20-25q2-2 5 1t1 5L43 46l-8 3Z"/>
+<path fill="#fa9b93" d="m55 20 3-4q2-2 5 1t1 5l-3 3Z"/>
+<path fill="#fff4d1" d="m38 41 5 5-8 3Z"/>
+</g></symbol>
+<symbol id="home" viewBox="0 0 68 56"><g stroke="#674435" stroke-width="1.8" stroke-linejoin="round"><path d="M12 24v25h44V24L34 8Z" fill="#ffdb9f"/><path d="M45 18V7h8v18Z" fill="#ffe5c3"/><path fill="#fc997d" d="M5 25 34 4l29 21-4 5-25-18L9 30Z"/><path d="M26 49V32h13v17m5-19h7v9h-7zm-27 0h6v9h-6z" fill="#96c2eb"/><circle cx="34" cy="23" r="4" fill="white"/></g></symbol>
+<symbol id="wifi" viewBox="0 0 68 56"><g stroke="#413b77" stroke-width="1.8" stroke-linejoin="round"><rect x="10" y="7" width="48" height="36" rx="4" fill="#b292ec"/><path fill="#f8f6ff" d="M15 12h38v26H15Z"/><path fill="#ccbaf9" d="M3 42h62l-5 7H8Z"/><path d="M22 22q12-11 24 0m-20 4q8-7 16 0m-12 4q4-4 8 0" fill="none" stroke-linecap="round" stroke-width="2.6" stroke="#785bc7"/></g></symbol>
+<symbol id="campus" viewBox="0 0 68 56"><g stroke="#1d5656" stroke-width="1.8" stroke-linejoin="round" transform="rotate(-7 34 28)"><rect x="6" y="10" width="56" height="38" rx="5" fill="#a5e8d8"/><path fill="#4cbca3" d="M6 18h56v6H6Z"/><rect x="25" y="6" width="18" height="8" rx="3" fill="#fff1c6"/><path d="M35 31h19m-19 6h13"/><circle cx="21" cy="32" r="5" fill="#fff9e7"/><path d="M13 43q8-12 16 0Z" fill="#fff9e7"/></g></symbol></svg>

@@ -1,0 +1,20 @@
+# Compose 2.24.4+. Use only with a real hostname, trusted certificate and a private DB.
+services:
+  app:
+    ports: !override
+      - "443:8000"
+    volumes:
+      - ${CC_TLS_DIRECTORY:?Set an absolute TLS directory}:/run/campus-tls:ro
+    environment:
+      CC_SEED_DEMO: "0"
+      CC_ADMIN_TOKEN: ""
+      CC_TLS_CERT: /run/campus-tls/fullchain.pem
+      CC_TLS_KEY: /run/campus-tls/privkey.pem
+      CC_ORIGIN: ${CC_ORIGIN:?Set the exact public HTTPS origin}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","python","deploy/probe.py"]
+  db:
+    restart: unless-stopped
+  redis:
+    restart: unless-stopped

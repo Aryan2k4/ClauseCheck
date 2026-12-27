@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.pytest_cache/
+runtime/
+.ruff_cache/
+.mypy_cache/
+*.log
+*.key
+*.pem
+*.crt
+*.db*
+*.zip
+*.onnx
+node_modules/

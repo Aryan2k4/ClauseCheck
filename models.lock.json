@@ -1,0 +1,68 @@
+{
+  "all-MiniLM-L6-v2": {
+    "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+    "files": [
+      {
+        "path": "onnx/model_quantized.onnx",
+        "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+        "bytes": 22972370
+      },
+      {
+        "path": "tokenizer.json",
+        "sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+        "bytes": 711661
+      }
+    ]
+  },
+  "flan-t5-small": {
+    "revision": "311454e83bc784267fd7eef5940ee854144abbec",
+    "files": [
+      {
+        "path": "onnx/decoder_model_quantized.onnx",
+        "sha256": "7f090cbd1281a9c896a070b424ceb18df45da6e78d16895a14c72387708db216",
+        "bytes": 58943318
+      },
+      {
+        "path": "onnx/encoder_model_quantized.onnx",
+        "sha256": "968ce399b8dcdfd4c36833db51e9f78f327f7272ee9e2777fc2b3c8693208e90",
+        "bytes": 35759127
+      },
+      {
+        "path": "tokenizer.json",
+        "sha256": "d7af4599a1914d04aaf44839418757f40ccca4c78033edeba369484978378335",
+        "bytes": 2422164
+      }
+    ]
+  },
+  "ms-marco-MiniLM-L-6-v2": {
+    "revision": "a09144355adeed5f58c8ed011d209bf8ee5a1fec",
+    "files": [
+      {
+        "path": "onnx/model_quantized.onnx",
+        "sha256": "e9d8ebf845c413e981c175bfe49a3bfa9b3dcce2a3ba54875ee5df5a58639fbe",
+        "bytes": 23143499
+      },
+      {
+        "path": "tokenizer.json",
+        "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "bytes": 711396
+      }
+    ]
+  },
+  "roberta-base-squad2-ONNX": {
+    "owner": "onnx-community",
+    "revision": "6d1aeed784b6386659454d3be72de76fad8b73db",
+    "files": [
+      {
+        "path": "onnx/model_quantized.onnx",
+        "sha256": "b573474247f705a1d0bd21997e690d8b7f8bc4379066fc11498bcdd08f735b6b",
+        "bytes": 125257626
+      },
+      {
+        "path": "tokenizer.json",
+        "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+        "bytes": 3558642
+      }
+    ]
+  }
+}

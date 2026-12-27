@@ -1,0 +1,1271 @@
+{
+  "summary": {
+    "split": "dev",
+    "snapshot": "a41b0d79cb88",
+    "models": "751bff37-311454e8-a0914435-6d1aeed7",
+    "thresholds": {
+      "logit": 0.0,
+      "cosine": 0.26,
+      "margin": 0.8,
+      "reader_margin": 1.0,
+      "reader_cosine": 0.4
+    },
+    "total": 15,
+    "answerable": 10,
+    "unsupported": 5,
+    "passed": 15,
+    "answer_pass": 10,
+    "refusals": 5,
+    "false_answers": 0,
+    "recall3": {
+      "tfidf": 9,
+      "embedding": 10,
+      "hybrid": 10
+    },
+    "top1": {
+      "tfidf": 8,
+      "embedding": 10,
+      "hybrid": 10
+    },
+    "exact_citations": 10,
+    "citations": 10,
+    "hybrid_mrr3": 1.0,
+    "outcomes": {
+      "flan-t5": 2,
+      "quotation": 7,
+      "abstain": 5,
+      "calculation": 1
+    },
+    "median_ms": 49.8,
+    "p95_ms": 135.2,
+    "api_cost_usd": 0,
+    "generated_tokens": 78
+  },
+  "cases": [
+    {
+      "question": "How long can I keep a library book?",
+      "expected": "Library Guide / Borrowing",
+      "required": "21 days",
+      "positions": {
+        "tfidf": 2,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "39a443f0-9ef4-4808-92cd-6ffcc8c2311c",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "answered",
+      "method": "flan-t5",
+      "answer": "21 days",
+      "citations": [
+        {
+          "id": "C-5f3f9d80510da2d1",
+          "source": "Library Guide",
+          "section": "Borrowing",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Return library books within 21 days.",
+          "scores": {
+            "tfidf": 0.1166,
+            "dense": 0.6583,
+            "fusion": 0.06351,
+            "rerank": 6.327
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-5f3f9d80510da2d1",
+          "source": "Library Guide",
+          "section": "Borrowing",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Return library books within 21 days.",
+          "scores": {
+            "tfidf": 0.1166,
+            "dense": 0.6583,
+            "fusion": 0.06351,
+            "rerank": 6.327
+          }
+        },
+        {
+          "id": "C-00aae5dcb2897514",
+          "source": "Library Guide",
+          "section": "Renewals",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Students may renew a library book once through the library portal. A book reserved by another reader cannot be renewed.",
+          "scores": {
+            "tfidf": 0.3292,
+            "dense": 0.5555,
+            "fusion": 0.06351,
+            "rerank": 1.62
+          }
+        },
+        {
+          "id": "C-8bce1723bb381829",
+          "source": "Library Guide",
+          "section": "Study rooms",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Reserve group study rooms through the library portal. Each booking lasts at most two hours.",
+          "scores": {
+            "tfidf": 0.0729,
+            "dense": 0.5266,
+            "fusion": 0.05808,
+            "rerank": -3.116
+          }
+        }
+      ],
+      "generated_tokens": 2,
+      "reason": "Use 21 days as the maximum return period for this item.",
+      "generation_ms": 17.46,
+      "retrieval_ms": 30.01,
+      "latency_ms": 47.7
+    },
+    {
+      "question": "How long may I borrow a camera?",
+      "expected": "Equipment Guide / Borrowing",
+      "required": "3 days",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "70372e80-296c-4dcc-8930-12f034598cfb",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "Return borrowed cameras within 3 days.",
+      "citations": [
+        {
+          "id": "C-c2166856bcb49dea",
+          "source": "Equipment Guide",
+          "section": "Borrowing",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Return borrowed cameras within 3 days.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.7228,
+            "fusion": 0.03226,
+            "rerank": 7.282
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-c2166856bcb49dea",
+          "source": "Equipment Guide",
+          "section": "Borrowing",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Return borrowed cameras within 3 days.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.7228,
+            "fusion": 0.03226,
+            "rerank": 7.282
+          }
+        },
+        {
+          "id": "C-5f3f9d80510da2d1",
+          "source": "Library Guide",
+          "section": "Borrowing",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Return library books within 21 days.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.3255,
+            "fusion": 0.02941,
+            "rerank": -3.355
+          }
+        },
+        {
+          "id": "C-4f9df05d9e259fdb",
+          "source": "Equipment Guide",
+          "section": "Damage reports",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Report damage to borrowed equipment to the equipment desk within 24 hours. Include the equipment tag in your report.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.3396,
+            "fusion": 0.0303,
+            "rerank": -5.173
+          }
+        }
+      ],
+      "generated_tokens": 12,
+      "reason": "Use 3 days as the maximum return period for this item.",
+      "generation_ms": 67.03,
+      "retrieval_ms": 41.11,
+      "latency_ms": 108.35
+    },
+    {
+      "question": "When does the library open on weekdays?",
+      "expected": "Library Guide / Opening hours",
+      "required": "9 AM",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "5c2733c2-c344-42b3-8a3a-6aec60ed8cfc",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "answered",
+      "method": "flan-t5",
+      "answer": "The library opens at 9 AM on weekdays",
+      "citations": [
+        {
+          "id": "C-e7da56ad0f78b152",
+          "source": "Library Guide",
+          "section": "Opening hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "The library opens at 9 AM on weekdays.",
+          "scores": {
+            "tfidf": 0.516,
+            "dense": 0.8216,
+            "fusion": 0.06452,
+            "rerank": 9.373
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-e7da56ad0f78b152",
+          "source": "Library Guide",
+          "section": "Opening hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "The library opens at 9 AM on weekdays.",
+          "scores": {
+            "tfidf": 0.516,
+            "dense": 0.8216,
+            "fusion": 0.06452,
+            "rerank": 9.373
+          }
+        },
+        {
+          "id": "C-f02ca9104366ea3b",
+          "source": "Library Guide",
+          "section": "Weekend hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "On Saturdays the library opens at 10 AM and closes at 4 PM. The library is closed on Sundays.",
+          "scores": {
+            "tfidf": 0.2821,
+            "dense": 0.7848,
+            "fusion": 0.0625,
+            "rerank": 6.708
+          }
+        },
+        {
+          "id": "C-92b01d71ce14535b",
+          "source": "Residential Handbook",
+          "section": "Visitor hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Hostel visitors are allowed between 5 PM and 7 PM on weekdays. All visitors must sign in at reception.",
+          "scores": {
+            "tfidf": 0.1887,
+            "dense": 0.5323,
+            "fusion": 0.06061,
+            "rerank": -3.263
+          }
+        }
+      ],
+      "generated_tokens": 11,
+      "reason": "From the opening hours section of Library Guide.",
+      "generation_ms": 73.99,
+      "retrieval_ms": 26.28,
+      "latency_ms": 100.42
+    },
+    {
+      "question": "What is the daily late fee for a library book?",
+      "expected": null,
+      "required": "",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 0,
+        "hybrid": 0
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "a7d45a15-db85-4c8d-93ea-382e61579013",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-f02ca9104366ea3b",
+          "source": "Library Guide",
+          "section": "Weekend hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "On Saturdays the library opens at 10 AM and closes at 4 PM. The library is closed on Sundays.",
+          "scores": {
+            "tfidf": 0.1735,
+            "dense": 0.4524,
+            "fusion": 0.06155,
+            "rerank": -5.267
+          }
+        },
+        {
+          "id": "C-5f3f9d80510da2d1",
+          "source": "Library Guide",
+          "section": "Borrowing",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Return library books within 21 days.",
+          "scores": {
+            "tfidf": 0.1095,
+            "dense": 0.5186,
+            "fusion": 0.06083,
+            "rerank": -5.397
+          }
+        },
+        {
+          "id": "C-e7da56ad0f78b152",
+          "source": "Library Guide",
+          "section": "Opening hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "The library opens at 9 AM on weekdays.",
+          "scores": {
+            "tfidf": 0.1234,
+            "dense": 0.459,
+            "fusion": 0.06155,
+            "rerank": -6.335
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "The passage does not state a price, fee or penalty.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 34.98,
+      "latency_ms": 34.99
+    },
+    {
+      "question": "Can I register for placements with 72% attendance?",
+      "expected": "Placement Handbook / Attendance eligibility",
+      "required": "falls below;75%",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "a06c286e-a6fe-46bf-af62-d7feb6cc413a",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "answered",
+      "method": "calculation",
+      "answer": "For campus placements, 72% falls below the 75% attendance minimum at registration.",
+      "citations": [
+        {
+          "id": "C-8fb59f93bab97b53",
+          "source": "Placement Handbook",
+          "section": "Attendance eligibility",
+          "version": 3,
+          "page": 1,
+          "part": 1,
+          "text": "Students need at least 75% attendance to register for campus placements. Attendance is checked at the time of registration.",
+          "scores": {
+            "tfidf": 0.3515,
+            "dense": 0.7153,
+            "fusion": 0.06452,
+            "rerank": 6.738
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-8fb59f93bab97b53",
+          "source": "Placement Handbook",
+          "section": "Attendance eligibility",
+          "version": 3,
+          "page": 1,
+          "part": 1,
+          "text": "Students need at least 75% attendance to register for campus placements. Attendance is checked at the time of registration.",
+          "scores": {
+            "tfidf": 0.3515,
+            "dense": 0.7153,
+            "fusion": 0.06452,
+            "rerank": 6.738
+          }
+        },
+        {
+          "id": "C-78086cb64209e66d",
+          "source": "Placement Handbook",
+          "section": "Interview cancellation",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Cancel a scheduled placement interview at least 48 hours in advance using the placement portal.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.3383,
+            "fusion": 0.0303,
+            "rerank": -9.592
+          }
+        },
+        {
+          "id": "C-6c2a8a2fa91dc5c5",
+          "source": "Examination Rules",
+          "section": "Exam admission",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Bring a printed admit card and a valid student ID to enter an examination hall.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.3508,
+            "fusion": 0.03125,
+            "rerank": -11.138
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "Only the attendance requirement is checked here.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 34.13,
+      "latency_ms": 34.33
+    },
+    {
+      "question": "How do I replace a lost student ID?",
+      "expected": "Student Services / Replacement ID",
+      "required": "student services desk",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "e2a00257-7665-4844-add3-aadd46ff65ca",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "Request a replacement for a lost student ID at the student services desk. Bring a recent photograph.",
+      "citations": [
+        {
+          "id": "C-30ffc86c4d537ecd",
+          "source": "Student Services",
+          "section": "Replacement ID",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Request a replacement for a lost student ID at the student services desk. Bring a recent photograph.",
+          "scores": {
+            "tfidf": 0.4238,
+            "dense": 0.8256,
+            "fusion": 0.06452,
+            "rerank": 6.925
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-30ffc86c4d537ecd",
+          "source": "Student Services",
+          "section": "Replacement ID",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Request a replacement for a lost student ID at the student services desk. Bring a recent photograph.",
+          "scores": {
+            "tfidf": 0.4238,
+            "dense": 0.8256,
+            "fusion": 0.06452,
+            "rerank": 6.925
+          }
+        },
+        {
+          "id": "C-40df36c2fb66db7e",
+          "source": "Equipment Guide",
+          "section": "Laptop loans",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Loan laptops must be returned within 7 days. Bring your student ID to the equipment desk to collect a laptop.",
+          "scores": {
+            "tfidf": 0.1315,
+            "dense": 0.2604,
+            "fusion": 0.05505,
+            "rerank": -2.688
+          }
+        },
+        {
+          "id": "C-d6c8685f8a1c8df6",
+          "source": "IT Services",
+          "section": "Password reset",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Use the account recovery link on the student portal to reset your password. The reset link expires after 15 minutes.",
+          "scores": {
+            "tfidf": 0.0296,
+            "dense": 0.454,
+            "fusion": 0.05903,
+            "rerank": -3.934
+          }
+        }
+      ],
+      "generated_tokens": 3,
+      "reason": "See all conditions under replacement id in Student Services.",
+      "generation_ms": 24.2,
+      "retrieval_ms": 25.5,
+      "latency_ms": 49.84
+    },
+    {
+      "question": "How long can I borrow a laptop?",
+      "expected": "Equipment Guide / Laptop loans",
+      "required": "7 days",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "bd7542c2-3894-4deb-b55d-2c9c4d483212",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "Loan laptops must be returned within 7 days. Bring your student ID to the equipment desk to collect a laptop.",
+      "citations": [
+        {
+          "id": "C-40df36c2fb66db7e",
+          "source": "Equipment Guide",
+          "section": "Laptop loans",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Loan laptops must be returned within 7 days. Bring your student ID to the equipment desk to collect a laptop.",
+          "scores": {
+            "tfidf": 0.2035,
+            "dense": 0.6928,
+            "fusion": 0.06452,
+            "rerank": 7.122
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-40df36c2fb66db7e",
+          "source": "Equipment Guide",
+          "section": "Laptop loans",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Loan laptops must be returned within 7 days. Bring your student ID to the equipment desk to collect a laptop.",
+          "scores": {
+            "tfidf": 0.2035,
+            "dense": 0.6928,
+            "fusion": 0.06452,
+            "rerank": 7.122
+          }
+        },
+        {
+          "id": "C-5f3f9d80510da2d1",
+          "source": "Library Guide",
+          "section": "Borrowing",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Return library books within 21 days.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.3752,
+            "fusion": 0.0303,
+            "rerank": -0.924
+          }
+        },
+        {
+          "id": "C-c2166856bcb49dea",
+          "source": "Equipment Guide",
+          "section": "Borrowing",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Return borrowed cameras within 3 days.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.3752,
+            "fusion": 0.03125,
+            "rerank": -1.451
+          }
+        }
+      ],
+      "generated_tokens": 4,
+      "reason": "Use 7 days as the maximum return period for this item.",
+      "generation_ms": 30.02,
+      "retrieval_ms": 41.83,
+      "latency_ms": 72.01
+    },
+    {
+      "question": "Can I renew my book?",
+      "expected": "Library Guide / Renewals",
+      "required": "once;reserved",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "1027b98c-50a5-43b3-837d-a31c64c2cc6d",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "Students may renew a library book once through the library portal. A book reserved by another reader cannot be renewed.",
+      "citations": [
+        {
+          "id": "C-00aae5dcb2897514",
+          "source": "Library Guide",
+          "section": "Renewals",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Students may renew a library book once through the library portal. A book reserved by another reader cannot be renewed.",
+          "scores": {
+            "tfidf": 0.2478,
+            "dense": 0.7252,
+            "fusion": 0.06452,
+            "rerank": 7.993
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-00aae5dcb2897514",
+          "source": "Library Guide",
+          "section": "Renewals",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Students may renew a library book once through the library portal. A book reserved by another reader cannot be renewed.",
+          "scores": {
+            "tfidf": 0.2478,
+            "dense": 0.7252,
+            "fusion": 0.06452,
+            "rerank": 7.993
+          }
+        },
+        {
+          "id": "C-e56c9c168b2b609b",
+          "source": "Student Services",
+          "section": "Scholarship renewal",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "To renew a merit scholarship, submit your latest grade report and renewal form by 15 August.",
+          "scores": {
+            "tfidf": 0.0803,
+            "dense": 0.4032,
+            "fusion": 0.06155,
+            "rerank": -8.131
+          }
+        },
+        {
+          "id": "C-5f3f9d80510da2d1",
+          "source": "Library Guide",
+          "section": "Borrowing",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Return library books within 21 days.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.4005,
+            "fusion": 0.0303,
+            "rerank": -8.568
+          }
+        }
+      ],
+      "generated_tokens": 23,
+      "reason": "See all conditions under renewals in Library Guide.",
+      "generation_ms": 168.51,
+      "retrieval_ms": 29.2,
+      "latency_ms": 197.88
+    },
+    {
+      "question": "What are the weekend library hours?",
+      "expected": "Library Guide / Weekend hours",
+      "required": "10 AM;4 PM",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "5894b42e-ae1f-490b-9a6f-54e08a92c8d8",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "On Saturdays the library opens at 10 AM and closes at 4 PM. The library is closed on Sundays.",
+      "citations": [
+        {
+          "id": "C-f02ca9104366ea3b",
+          "source": "Library Guide",
+          "section": "Weekend hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "On Saturdays the library opens at 10 AM and closes at 4 PM. The library is closed on Sundays.",
+          "scores": {
+            "tfidf": 0.2575,
+            "dense": 0.7943,
+            "fusion": 0.06452,
+            "rerank": 9.075
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-f02ca9104366ea3b",
+          "source": "Library Guide",
+          "section": "Weekend hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "On Saturdays the library opens at 10 AM and closes at 4 PM. The library is closed on Sundays.",
+          "scores": {
+            "tfidf": 0.2575,
+            "dense": 0.7943,
+            "fusion": 0.06452,
+            "rerank": 9.075
+          }
+        },
+        {
+          "id": "C-e7da56ad0f78b152",
+          "source": "Library Guide",
+          "section": "Opening hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "The library opens at 9 AM on weekdays.",
+          "scores": {
+            "tfidf": 0.1965,
+            "dense": 0.7318,
+            "fusion": 0.0625,
+            "rerank": 3.739
+          }
+        },
+        {
+          "id": "C-8bce1723bb381829",
+          "source": "Library Guide",
+          "section": "Study rooms",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Reserve group study rooms through the library portal. Each booking lasts at most two hours.",
+          "scores": {
+            "tfidf": 0.129,
+            "dense": 0.5332,
+            "fusion": 0.05971,
+            "rerank": -3.837
+          }
+        }
+      ],
+      "generated_tokens": 3,
+      "reason": "See all conditions under weekend hours in Library Guide.",
+      "generation_ms": 26.45,
+      "retrieval_ms": 27.12,
+      "latency_ms": 53.73
+    },
+    {
+      "question": "What is the capital of Italy?",
+      "expected": null,
+      "required": "",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 0,
+        "hybrid": 0
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "55d6dbf8-e10a-4cb2-a495-355152f84b18",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-e459924a54bec6f2",
+          "source": "Residential Handbook",
+          "section": "Quiet hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Hostel quiet hours run from 10 PM to 6 AM every day.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.0725,
+            "fusion": 0.03226,
+            "rerank": -11.15
+          }
+        },
+        {
+          "id": "C-92b01d71ce14535b",
+          "source": "Residential Handbook",
+          "section": "Visitor hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Hostel visitors are allowed between 5 PM and 7 PM on weekdays. All visitors must sign in at reception.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.0335,
+            "fusion": 0.0303,
+            "rerank": -11.151
+          }
+        },
+        {
+          "id": "C-f02ca9104366ea3b",
+          "source": "Library Guide",
+          "section": "Weekend hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "On Saturdays the library opens at 10 AM and closes at 4 PM. The library is closed on Sundays.",
+          "scores": {
+            "tfidf": 0.1456,
+            "dense": -0.0144,
+            "fusion": 0.05469,
+            "rerank": -11.168
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "Retrieval did not meet both evidence thresholds.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 29.7,
+      "latency_ms": 30.01
+    },
+    {
+      "question": "When do hostel visitors have to leave on weekdays?",
+      "expected": "Residential Handbook / Visitor hours",
+      "required": "7 PM",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "1c63efe2-ae51-4647-9758-ec266ad9aec6",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "Hostel visitors are allowed between 5 PM and 7 PM on weekdays. All visitors must sign in at reception.",
+      "citations": [
+        {
+          "id": "C-92b01d71ce14535b",
+          "source": "Residential Handbook",
+          "section": "Visitor hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Hostel visitors are allowed between 5 PM and 7 PM on weekdays. All visitors must sign in at reception.",
+          "scores": {
+            "tfidf": 0.4,
+            "dense": 0.7605,
+            "fusion": 0.06452,
+            "rerank": 8.067
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-92b01d71ce14535b",
+          "source": "Residential Handbook",
+          "section": "Visitor hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Hostel visitors are allowed between 5 PM and 7 PM on weekdays. All visitors must sign in at reception.",
+          "scores": {
+            "tfidf": 0.4,
+            "dense": 0.7605,
+            "fusion": 0.06452,
+            "rerank": 8.067
+          }
+        },
+        {
+          "id": "C-e459924a54bec6f2",
+          "source": "Residential Handbook",
+          "section": "Quiet hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Hostel quiet hours run from 10 PM to 6 AM every day.",
+          "scores": {
+            "tfidf": 0.0812,
+            "dense": 0.593,
+            "fusion": 0.06155,
+            "rerank": 1.578
+          }
+        },
+        {
+          "id": "C-e7da56ad0f78b152",
+          "source": "Library Guide",
+          "section": "Opening hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "The library opens at 9 AM on weekdays.",
+          "scores": {
+            "tfidf": 0.2393,
+            "dense": 0.4587,
+            "fusion": 0.06066,
+            "rerank": -6.871
+          }
+        }
+      ],
+      "generated_tokens": 8,
+      "reason": "See all conditions under visitor hours in Residential Handbook.",
+      "generation_ms": 51.52,
+      "retrieval_ms": 36.6,
+      "latency_ms": 88.32
+    },
+    {
+      "question": "What time does the library close on weekdays?",
+      "expected": null,
+      "required": "",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 0,
+        "hybrid": 0
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "23b65378-f86f-48dc-93b4-caeb48754458",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-e7da56ad0f78b152",
+          "source": "Library Guide",
+          "section": "Opening hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "The library opens at 9 AM on weekdays.",
+          "scores": {
+            "tfidf": 0.4498,
+            "dense": 0.7868,
+            "fusion": 0.06351,
+            "rerank": 7.858
+          }
+        },
+        {
+          "id": "C-f02ca9104366ea3b",
+          "source": "Library Guide",
+          "section": "Weekend hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "On Saturdays the library opens at 10 AM and closes at 4 PM. The library is closed on Sundays.",
+          "scores": {
+            "tfidf": 0.2459,
+            "dense": 0.818,
+            "fusion": 0.06351,
+            "rerank": 7.821
+          }
+        },
+        {
+          "id": "C-92b01d71ce14535b",
+          "source": "Residential Handbook",
+          "section": "Visitor hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Hostel visitors are allowed between 5 PM and 7 PM on weekdays. All visitors must sign in at reception.",
+          "scores": {
+            "tfidf": 0.1645,
+            "dense": 0.5345,
+            "fusion": 0.06061,
+            "rerank": -1.403
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "The passage does not state a closing time.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 31.46,
+      "latency_ms": 31.47
+    },
+    {
+      "question": "How much does a bus pass cost?",
+      "expected": null,
+      "required": "",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 0,
+        "hybrid": 0
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "0a2b685f-e3c3-492a-a791-5cc4c4d963bc",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-38ae4d5119fec732",
+          "source": "Student Services",
+          "section": "Bus passes",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Apply for a campus bus pass at the transport office. Bring a student ID and a passport-size photograph.",
+          "scores": {
+            "tfidf": 0.3744,
+            "dense": 0.5457,
+            "fusion": 0.06452,
+            "rerank": -4.586
+          }
+        },
+        {
+          "id": "C-8fb59f93bab97b53",
+          "source": "Placement Handbook",
+          "section": "Attendance eligibility",
+          "version": 3,
+          "page": 1,
+          "part": 1,
+          "text": "Students need at least 75% attendance to register for campus placements. Attendance is checked at the time of registration.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.1355,
+            "fusion": 0.02941,
+            "rerank": -11.137
+          }
+        },
+        {
+          "id": "C-92b01d71ce14535b",
+          "source": "Residential Handbook",
+          "section": "Visitor hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Hostel visitors are allowed between 5 PM and 7 PM on weekdays. All visitors must sign in at reception.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.1233,
+            "fusion": 0.02632,
+            "rerank": -11.2
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "The passage does not state a price, fee or penalty.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 23.15,
+      "latency_ms": 23.16
+    },
+    {
+      "question": "What if my borrowed equipment breaks?",
+      "expected": "Equipment Guide / Damage reports",
+      "required": "24 hours",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "8f9984fc-4c77-4a6a-9302-fafa02985b12",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "Report damage to borrowed equipment to the equipment desk within 24 hours. Include the equipment tag in your report.",
+      "citations": [
+        {
+          "id": "C-4f9df05d9e259fdb",
+          "source": "Equipment Guide",
+          "section": "Damage reports",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Report damage to borrowed equipment to the equipment desk within 24 hours. Include the equipment tag in your report.",
+          "scores": {
+            "tfidf": 0.3439,
+            "dense": 0.6863,
+            "fusion": 0.06452,
+            "rerank": 1.414
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-4f9df05d9e259fdb",
+          "source": "Equipment Guide",
+          "section": "Damage reports",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Report damage to borrowed equipment to the equipment desk within 24 hours. Include the equipment tag in your report.",
+          "scores": {
+            "tfidf": 0.3439,
+            "dense": 0.6863,
+            "fusion": 0.06452,
+            "rerank": 1.414
+          }
+        },
+        {
+          "id": "C-c2166856bcb49dea",
+          "source": "Equipment Guide",
+          "section": "Borrowing",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Return borrowed cameras within 3 days.",
+          "scores": {
+            "tfidf": 0.2748,
+            "dense": 0.5799,
+            "fusion": 0.0625,
+            "rerank": -0.514
+          }
+        },
+        {
+          "id": "C-40df36c2fb66db7e",
+          "source": "Equipment Guide",
+          "section": "Laptop loans",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Loan laptops must be returned within 7 days. Bring your student ID to the equipment desk to collect a laptop.",
+          "scores": {
+            "tfidf": 0.1181,
+            "dense": 0.4818,
+            "fusion": 0.06061,
+            "rerank": -4.574
+          }
+        }
+      ],
+      "generated_tokens": 12,
+      "reason": "See all conditions under damage reports in Equipment Guide.",
+      "generation_ms": 65.3,
+      "retrieval_ms": 36.98,
+      "latency_ms": 102.48
+    },
+    {
+      "question": "Is library borrowing free?",
+      "expected": null,
+      "required": "",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 0,
+        "hybrid": 0
+      },
+      "passed": true,
+      "citations_match": true,
+      "request_id": "d9e0232a-8f95-4479-961e-7500bb1521a9",
+      "snapshot": "a41b0d79cb88",
+      "models": "751bff37-311454e8-a0914435-6d1aeed7",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-5f3f9d80510da2d1",
+          "source": "Library Guide",
+          "section": "Borrowing",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Return library books within 21 days.",
+          "scores": {
+            "tfidf": 0.304,
+            "dense": 0.5943,
+            "fusion": 0.06452,
+            "rerank": 1.972
+          }
+        },
+        {
+          "id": "C-00aae5dcb2897514",
+          "source": "Library Guide",
+          "section": "Renewals",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Students may renew a library book once through the library portal. A book reserved by another reader cannot be renewed.",
+          "scores": {
+            "tfidf": 0.1144,
+            "dense": 0.408,
+            "fusion": 0.05982,
+            "rerank": -7.183
+          }
+        },
+        {
+          "id": "C-c2166856bcb49dea",
+          "source": "Equipment Guide",
+          "section": "Borrowing",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Return borrowed cameras within 3 days.",
+          "scores": {
+            "tfidf": 0.1652,
+            "dense": 0.2721,
+            "fusion": 0.05808,
+            "rerank": -9.488
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "The passage does not state a price, fee or penalty.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 37.12,
+      "latency_ms": 37.13
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ClauseCheck · University policy desk</title>
+    <link rel="icon" href="/assets/mark.svg" />
+    <script src="/assets/theme.js"></script>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script defer src="/assets/app.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header>
+      <a class="brand" href="#ask"
+        ><svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="7" fill="currentColor" />
+          <path
+            d="M9 10h18M9 16h10M9 22h5M17 24l4 4 8-10"
+            stroke="white"
+            fill="none"
+            stroke-width="2.5"
+          /></svg
+        >ClauseCheck</a
+      ><span class="tagline">University policy desk</span>
+      <button id="theme" type="button"></button
+      ><button id="exit" hidden>Sign out</button>
+    </header>
+    <div id="layout">
+      <aside hidden>
+        <div id="who"></div>
+        <nav aria-label="Main"></nav>
+      </aside>
+      <main id="main" tabindex="-1">
+        <div id="alert" role="alert" hidden></div>
+        <div id="progress" role="status" aria-live="polite"></div>
+        <div id="view"></div>
+      </main>
+    </div>
+    <dialog aria-labelledby="title">
+      <form method="dialog"><button>Close</button></form>
+      <div id="dialog"></div>
+    </dialog>
+    <noscript>This desk needs JavaScript to open your secure session.</noscript>
+  </body>
+</html>

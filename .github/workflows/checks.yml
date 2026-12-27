@@ -1,0 +1,52 @@
+name: ClauseCheck
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: python -m pip install --upgrade pip && python -m pip install -r requirements-dev.txt
+      - name: Lint, type check and scan
+        run: |
+          ruff check .
+          ruff format --check .
+          node --check web/app.js
+          python -m mypy clausecheck
+          python -m pip check
+          python -m pip_audit --local --progress-spinner off
+          python -m tools.scan
+      - uses: actions/cache@v4
+        with:
+          path: runtime/models
+          key: ${{ runner.os }}-onnx-${{ hashFiles('models.lock.json') }}
+      - run: python fetch_models.py
+      - run: python -m pytest -q
+      - name: Evaluate the isolated fixture
+        run: |
+          python - <<'PY'
+          from evaluate import benchmark
+          for name in ("dev", "holdout", "challenge", "independent"):
+              report = benchmark(name)
+              assert report["passed"] == report["total"] and report["false_answers"] == 0, name
+          PY
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m tests.browser
+      - name: Clean PostgreSQL, Redis, and HTTPS deployment
+        run: |
+          python configure.py
+          docker compose -f compose.yaml -f deploy/ci.yaml up -d --build --wait --wait-timeout 240
+          python -m tools.compose_checks
+      - if: always()
+        run: docker compose -f compose.yaml -f deploy/ci.yaml stop
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-report
+          path: reports/*.json

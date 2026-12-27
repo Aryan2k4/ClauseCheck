@@ -1,0 +1,1445 @@
+{
+  "summary": {
+    "split": "challenge",
+    "snapshot": "c66262063fe0",
+    "models": "751bff37-311454e8-a0914435",
+    "thresholds": {
+      "logit": 0.0,
+      "cosine": 0.26,
+      "margin": 0.8
+    },
+    "total": 18,
+    "answerable": 11,
+    "unsupported": 7,
+    "passed": 16,
+    "answer_pass": 9,
+    "refusals": 7,
+    "false_answers": 0,
+    "recall3": {
+      "tfidf": 10,
+      "embedding": 11,
+      "hybrid": 11
+    },
+    "top1": {
+      "tfidf": 7,
+      "embedding": 11,
+      "hybrid": 10
+    },
+    "outcomes": {
+      "quotation": 7,
+      "abstain": 9,
+      "flan-t5": 1,
+      "calculation": 1
+    },
+    "median_ms": 42.9,
+    "p95_ms": 137.5,
+    "api_cost_usd": 0,
+    "generated_tokens": 55
+  },
+  "cases": [
+    {
+      "question": "How many weeks can I hang on to a book from the library?",
+      "expected": "Library Guide / Borrowing",
+      "required": "21 days",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "request_id": "0ae7ce51-8fe0-4526-bc00-291833b43757",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "Return library books within 21 days.",
+      "citations": [
+        {
+          "id": "C-5f3f9d80510da2d1",
+          "source": "Library Guide",
+          "section": "Borrowing",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Return library books within 21 days.",
+          "scores": {
+            "tfidf": 0.0981,
+            "dense": 0.6933,
+            "fusion": 0.05929,
+            "rerank": 1.26
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-5f3f9d80510da2d1",
+          "source": "Library Guide",
+          "section": "Borrowing",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Return library books within 21 days.",
+          "scores": {
+            "tfidf": 0.0981,
+            "dense": 0.6933,
+            "fusion": 0.05929,
+            "rerank": 1.26
+          }
+        },
+        {
+          "id": "C-00aae5dcb2897514",
+          "source": "Library Guide",
+          "section": "Renewals",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Students may renew a library book once through the library portal. A book reserved by another reader cannot be renewed.",
+          "scores": {
+            "tfidf": 0.2529,
+            "dense": 0.4691,
+            "fusion": 0.06083,
+            "rerank": -5.958
+          }
+        },
+        {
+          "id": "C-8bce1723bb381829",
+          "source": "Library Guide",
+          "section": "Study rooms",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Reserve group study rooms through the library portal. Each booking lasts at most two hours.",
+          "scores": {
+            "tfidf": 0.1146,
+            "dense": 0.5569,
+            "fusion": 0.05982,
+            "rerank": -6.621
+          }
+        }
+      ],
+      "generated_tokens": 4,
+      "reason": "Generated text did not pass the span check. Showing the source instead.",
+      "generation_ms": 37.53,
+      "retrieval_ms": 37.56,
+      "latency_ms": 76.32
+    },
+    {
+      "question": "Is a second renewal permitted for a book?",
+      "expected": "Library Guide / Renewals",
+      "required": "once",
+      "positions": {
+        "tfidf": 2,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "request_id": "8cf40474-6d8e-4042-8e61-be81d7ec59bf",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "Students may renew a library book once through the library portal. A book reserved by another reader cannot be renewed.",
+      "citations": [
+        {
+          "id": "C-00aae5dcb2897514",
+          "source": "Library Guide",
+          "section": "Renewals",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Students may renew a library book once through the library portal. A book reserved by another reader cannot be renewed.",
+          "scores": {
+            "tfidf": 0.1554,
+            "dense": 0.6773,
+            "fusion": 0.06351,
+            "rerank": 2.188
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-00aae5dcb2897514",
+          "source": "Library Guide",
+          "section": "Renewals",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Students may renew a library book once through the library portal. A book reserved by another reader cannot be renewed.",
+          "scores": {
+            "tfidf": 0.1554,
+            "dense": 0.6773,
+            "fusion": 0.06351,
+            "rerank": 2.188
+          }
+        },
+        {
+          "id": "C-5f3f9d80510da2d1",
+          "source": "Library Guide",
+          "section": "Borrowing",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Return library books within 21 days.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.3787,
+            "fusion": 0.03125,
+            "rerank": -9.886
+          }
+        },
+        {
+          "id": "C-e56c9c168b2b609b",
+          "source": "Student Services",
+          "section": "Scholarship renewal",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "To renew a merit scholarship, submit your latest grade report and renewal form by 15 August.",
+          "scores": {
+            "tfidf": 0.1599,
+            "dense": 0.3631,
+            "fusion": 0.06256,
+            "rerank": -10.654
+          }
+        }
+      ],
+      "generated_tokens": 1,
+      "reason": "Generated text did not pass the span check. Showing the source instead.",
+      "generation_ms": 17.36,
+      "retrieval_ms": 35.15,
+      "latency_ms": 52.62
+    },
+    {
+      "question": "Where can my classmates reserve a place to study together?",
+      "expected": "Library Guide / Study rooms",
+      "required": "library portal",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": false,
+      "request_id": "7e0b601c-27aa-4bf4-9abc-244ee4edbcb2",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-8bce1723bb381829",
+          "source": "Library Guide",
+          "section": "Study rooms",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Reserve group study rooms through the library portal. Each booking lasts at most two hours.",
+          "scores": {
+            "tfidf": 0.2568,
+            "dense": 0.5566,
+            "fusion": 0.06452,
+            "rerank": -3.268
+          }
+        },
+        {
+          "id": "C-8fb59f93bab97b53",
+          "source": "Placement Handbook",
+          "section": "Attendance eligibility",
+          "version": 3,
+          "page": 1,
+          "part": 1,
+          "text": "Students need at least 75% attendance to register for campus placements. Attendance is checked at the time of registration.",
+          "scores": {
+            "tfidf": 0.0249,
+            "dense": 0.3734,
+            "fusion": 0.05689,
+            "rerank": -11.301
+          }
+        },
+        {
+          "id": "C-6c2a8a2fa91dc5c5",
+          "source": "Examination Rules",
+          "section": "Exam admission",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Bring a printed admit card and a valid student ID to enter an examination hall.",
+          "scores": {
+            "tfidf": 0.0299,
+            "dense": 0.2157,
+            "fusion": 0.05103,
+            "rerank": -11.336
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "Retrieval did not meet both evidence thresholds.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 41.15,
+      "latency_ms": 41.16
+    },
+    {
+      "question": "How long before I have to give back a notebook computer I checked out?",
+      "expected": "Equipment Guide / Laptop loans",
+      "required": "7 days",
+      "positions": {
+        "tfidf": 3,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "request_id": "375d7906-0552-4c48-8557-454d04ea06c5",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "answered",
+      "method": "flan-t5",
+      "answer": "7 days",
+      "citations": [
+        {
+          "id": "C-40df36c2fb66db7e",
+          "source": "Equipment Guide",
+          "section": "Laptop loans",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Loan laptops must be returned within 7 days. Bring your student ID to the equipment desk to collect a laptop.",
+          "scores": {
+            "tfidf": 0.054,
+            "dense": 0.6773,
+            "fusion": 0.06256,
+            "rerank": 1.652
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-40df36c2fb66db7e",
+          "source": "Equipment Guide",
+          "section": "Laptop loans",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Loan laptops must be returned within 7 days. Bring your student ID to the equipment desk to collect a laptop.",
+          "scores": {
+            "tfidf": 0.054,
+            "dense": 0.6773,
+            "fusion": 0.06256,
+            "rerank": 1.652
+          }
+        },
+        {
+          "id": "C-c2166856bcb49dea",
+          "source": "Equipment Guide",
+          "section": "Borrowing",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Return borrowed cameras within 3 days.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.3334,
+            "fusion": 0.0303,
+            "rerank": -6.743
+          }
+        },
+        {
+          "id": "C-4f9df05d9e259fdb",
+          "source": "Equipment Guide",
+          "section": "Damage reports",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Report damage to borrowed equipment to the equipment desk within 24 hours. Include the equipment tag in your report.",
+          "scores": {
+            "tfidf": 0.0515,
+            "dense": 0.3108,
+            "fusion": 0.05882,
+            "rerank": -8.858
+          }
+        }
+      ],
+      "generated_tokens": 2,
+      "reason": "Model output verified as a whole span in the cited passage.",
+      "generation_ms": 23.73,
+      "retrieval_ms": 42.04,
+      "latency_ms": 65.88
+    },
+    {
+      "question": "What detail must I include when I report broken equipment?",
+      "expected": "Equipment Guide / Damage reports",
+      "required": "equipment tag",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "request_id": "a6b7f06a-6ede-4e73-9259-20709e1725d2",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "Report damage to borrowed equipment to the equipment desk within 24 hours. Include the equipment tag in your report.",
+      "citations": [
+        {
+          "id": "C-4f9df05d9e259fdb",
+          "source": "Equipment Guide",
+          "section": "Damage reports",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Report damage to borrowed equipment to the equipment desk within 24 hours. Include the equipment tag in your report.",
+          "scores": {
+            "tfidf": 0.3339,
+            "dense": 0.7131,
+            "fusion": 0.06452,
+            "rerank": 2.622
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-4f9df05d9e259fdb",
+          "source": "Equipment Guide",
+          "section": "Damage reports",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Report damage to borrowed equipment to the equipment desk within 24 hours. Include the equipment tag in your report.",
+          "scores": {
+            "tfidf": 0.3339,
+            "dense": 0.7131,
+            "fusion": 0.06452,
+            "rerank": 2.622
+          }
+        },
+        {
+          "id": "C-c2166856bcb49dea",
+          "source": "Equipment Guide",
+          "section": "Borrowing",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Return borrowed cameras within 3 days.",
+          "scores": {
+            "tfidf": 0.1101,
+            "dense": 0.4361,
+            "fusion": 0.06155,
+            "rerank": -10.454
+          }
+        },
+        {
+          "id": "C-40df36c2fb66db7e",
+          "source": "Equipment Guide",
+          "section": "Laptop loans",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Loan laptops must be returned within 7 days. Bring your student ID to the equipment desk to collect a laptop.",
+          "scores": {
+            "tfidf": 0.1807,
+            "dense": 0.319,
+            "fusion": 0.06066,
+            "rerank": -10.474
+          }
+        }
+      ],
+      "generated_tokens": 6,
+      "reason": "Generated text did not pass the span check. Showing the source instead.",
+      "generation_ms": 42.37,
+      "retrieval_ms": 32.81,
+      "latency_ms": 75.28
+    },
+    {
+      "question": "My attendance is 74.99%. Is that sufficient for placement registration?",
+      "expected": "Placement Handbook / Attendance eligibility",
+      "required": "falls below;75%",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "request_id": "a95661d3-2321-42f2-891a-966b9708e6a5",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "answered",
+      "method": "calculation",
+      "answer": "74.99% falls below the 75% minimum attendance requirement for placement registration.",
+      "citations": [
+        {
+          "id": "C-8fb59f93bab97b53",
+          "source": "Placement Handbook",
+          "section": "Attendance eligibility",
+          "version": 3,
+          "page": 1,
+          "part": 1,
+          "text": "Students need at least 75% attendance to register for campus placements. Attendance is checked at the time of registration.",
+          "scores": {
+            "tfidf": 0.4153,
+            "dense": 0.7352,
+            "fusion": 0.06452,
+            "rerank": 5.5
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-8fb59f93bab97b53",
+          "source": "Placement Handbook",
+          "section": "Attendance eligibility",
+          "version": 3,
+          "page": 1,
+          "part": 1,
+          "text": "Students need at least 75% attendance to register for campus placements. Attendance is checked at the time of registration.",
+          "scores": {
+            "tfidf": 0.4153,
+            "dense": 0.7352,
+            "fusion": 0.06452,
+            "rerank": 5.5
+          }
+        },
+        {
+          "id": "C-78086cb64209e66d",
+          "source": "Placement Handbook",
+          "section": "Interview cancellation",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Cancel a scheduled placement interview at least 48 hours in advance using the placement portal.",
+          "scores": {
+            "tfidf": 0.0955,
+            "dense": 0.246,
+            "fusion": 0.05757,
+            "rerank": -9.342
+          }
+        },
+        {
+          "id": "C-d4ef1ee569ae1954",
+          "source": "Placement Handbook",
+          "section": "Internship reports",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Submit the internship report as a PDF to the placement office within 10 days of finishing the internship.",
+          "scores": {
+            "tfidf": 0.0723,
+            "dense": 0.2123,
+            "fusion": 0.05441,
+            "rerank": -9.651
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "Compared the supplied percentage against the stated minimum.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 42.14,
+      "latency_ms": 42.52
+    },
+    {
+      "question": "What file type does the placement office want when I finish an internship?",
+      "expected": "Placement Handbook / Internship reports",
+      "required": "PDF",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "request_id": "86bdd1cf-5151-41a2-83e1-b06d0a969752",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "Submit the internship report as a PDF to the placement office within 10 days of finishing the internship.",
+      "citations": [
+        {
+          "id": "C-d4ef1ee569ae1954",
+          "source": "Placement Handbook",
+          "section": "Internship reports",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Submit the internship report as a PDF to the placement office within 10 days of finishing the internship.",
+          "scores": {
+            "tfidf": 0.4428,
+            "dense": 0.556,
+            "fusion": 0.06452,
+            "rerank": 3.218
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-d4ef1ee569ae1954",
+          "source": "Placement Handbook",
+          "section": "Internship reports",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Submit the internship report as a PDF to the placement office within 10 days of finishing the internship.",
+          "scores": {
+            "tfidf": 0.4428,
+            "dense": 0.556,
+            "fusion": 0.06452,
+            "rerank": 3.218
+          }
+        },
+        {
+          "id": "C-8fb59f93bab97b53",
+          "source": "Placement Handbook",
+          "section": "Attendance eligibility",
+          "version": 3,
+          "page": 1,
+          "part": 1,
+          "text": "Students need at least 75% attendance to register for campus placements. Attendance is checked at the time of registration.",
+          "scores": {
+            "tfidf": 0.0539,
+            "dense": 0.2595,
+            "fusion": 0.05887,
+            "rerank": -7.15
+          }
+        },
+        {
+          "id": "C-78086cb64209e66d",
+          "source": "Placement Handbook",
+          "section": "Interview cancellation",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Cancel a scheduled placement interview at least 48 hours in advance using the placement portal.",
+          "scores": {
+            "tfidf": 0.1767,
+            "dense": 0.2438,
+            "fusion": 0.06066,
+            "rerank": -8.515
+          }
+        }
+      ],
+      "generated_tokens": 1,
+      "reason": "Generated text did not pass the span check. Showing the source instead.",
+      "generation_ms": 21.3,
+      "retrieval_ms": 40.53,
+      "latency_ms": 62.0
+    },
+    {
+      "question": "Can I request another marking of my examination results after publication?",
+      "expected": "Examination Rules / Revaluation",
+      "required": "7 days",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "request_id": "b4651dfc-5eb8-4402-9316-ceb3a7ed717f",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "Students can request revaluation of exam results within 7 days of publication. Submit the request on the examination portal.",
+      "citations": [
+        {
+          "id": "C-5463d6d4395a14a4",
+          "source": "Examination Rules",
+          "section": "Revaluation",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Students can request revaluation of exam results within 7 days of publication. Submit the request on the examination portal.",
+          "scores": {
+            "tfidf": 0.4415,
+            "dense": 0.5878,
+            "fusion": 0.06452,
+            "rerank": 4.492
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-5463d6d4395a14a4",
+          "source": "Examination Rules",
+          "section": "Revaluation",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Students can request revaluation of exam results within 7 days of publication. Submit the request on the examination portal.",
+          "scores": {
+            "tfidf": 0.4415,
+            "dense": 0.5878,
+            "fusion": 0.06452,
+            "rerank": 4.492
+          }
+        },
+        {
+          "id": "C-6c2a8a2fa91dc5c5",
+          "source": "Examination Rules",
+          "section": "Exam admission",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Bring a printed admit card and a valid student ID to enter an examination hall.",
+          "scores": {
+            "tfidf": 0.0731,
+            "dense": 0.3675,
+            "fusion": 0.06155,
+            "rerank": -10.174
+          }
+        },
+        {
+          "id": "C-afea8448c9b04bdf",
+          "source": "Examination Rules",
+          "section": "Exam arrival",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Arrive at the examination hall 30 minutes before the exam starts.",
+          "scores": {
+            "tfidf": 0.0781,
+            "dense": 0.354,
+            "fusion": 0.06066,
+            "rerank": -10.335
+          }
+        }
+      ],
+      "generated_tokens": 22,
+      "reason": "Generated text did not pass the span check. Showing the source instead.",
+      "generation_ms": 175.1,
+      "retrieval_ms": 37.39,
+      "latency_ms": 212.61
+    },
+    {
+      "question": "Do people visiting the hostel need to sign in?",
+      "expected": "Residential Handbook / Visitor hours",
+      "required": "reception",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "request_id": "ce261f1b-38e3-4f9f-9d37-65ba7306660e",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "Hostel visitors are allowed between 5 PM and 7 PM on weekdays. All visitors must sign in at reception.",
+      "citations": [
+        {
+          "id": "C-92b01d71ce14535b",
+          "source": "Residential Handbook",
+          "section": "Visitor hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Hostel visitors are allowed between 5 PM and 7 PM on weekdays. All visitors must sign in at reception.",
+          "scores": {
+            "tfidf": 0.251,
+            "dense": 0.5849,
+            "fusion": 0.06452,
+            "rerank": 5.338
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-92b01d71ce14535b",
+          "source": "Residential Handbook",
+          "section": "Visitor hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Hostel visitors are allowed between 5 PM and 7 PM on weekdays. All visitors must sign in at reception.",
+          "scores": {
+            "tfidf": 0.251,
+            "dense": 0.5849,
+            "fusion": 0.06452,
+            "rerank": 5.338
+          }
+        },
+        {
+          "id": "C-ba4be1a025156ec4",
+          "source": "Residential Handbook",
+          "section": "Maintenance requests",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Submit hostel repair requests through the housing portal with a room number and a description of the fault.",
+          "scores": {
+            "tfidf": 0.0699,
+            "dense": 0.3843,
+            "fusion": 0.05887,
+            "rerank": -7.39
+          }
+        },
+        {
+          "id": "C-e459924a54bec6f2",
+          "source": "Residential Handbook",
+          "section": "Quiet hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Hostel quiet hours run from 10 PM to 6 AM every day.",
+          "scores": {
+            "tfidf": 0.0832,
+            "dense": 0.3482,
+            "fusion": 0.05882,
+            "rerank": -8.211
+          }
+        }
+      ],
+      "generated_tokens": 8,
+      "reason": "Generated text did not pass the span check. Showing the source instead.",
+      "generation_ms": 62.41,
+      "retrieval_ms": 36.24,
+      "latency_ms": 98.75
+    },
+    {
+      "question": "I forgot my password. Where do I request another one?",
+      "expected": "IT Services / Password reset",
+      "required": "account recovery",
+      "positions": {
+        "tfidf": 2,
+        "embedding": 1,
+        "hybrid": 2
+      },
+      "passed": false,
+      "request_id": "bcde2662-19ac-4e75-ac19-ce8f36bc957f",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-30ffc86c4d537ecd",
+          "source": "Student Services",
+          "section": "Replacement ID",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Request a replacement for a lost student ID at the student services desk. Bring a recent photograph.",
+          "scores": {
+            "tfidf": 0.091,
+            "dense": 0.3454,
+            "fusion": 0.06066,
+            "rerank": -7.261
+          }
+        },
+        {
+          "id": "C-d6c8685f8a1c8df6",
+          "source": "IT Services",
+          "section": "Password reset",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Use the account recovery link on the student portal to reset your password. The reset link expires after 15 minutes.",
+          "scores": {
+            "tfidf": 0.1268,
+            "dense": 0.4561,
+            "fusion": 0.06351,
+            "rerank": -9.267
+          }
+        },
+        {
+          "id": "C-ba4be1a025156ec4",
+          "source": "Residential Handbook",
+          "section": "Maintenance requests",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Submit hostel repair requests through the housing portal with a room number and a description of the fault.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.1737,
+            "fusion": 0.02703,
+            "rerank": -10.132
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "Retrieval did not meet both evidence thresholds.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 40.01,
+      "latency_ms": 40.02
+    },
+    {
+      "question": "What two things should I bring to apply for a bus pass?",
+      "expected": "Student Services / Bus passes",
+      "required": "student ID;photograph",
+      "positions": {
+        "tfidf": 1,
+        "embedding": 1,
+        "hybrid": 1
+      },
+      "passed": true,
+      "request_id": "c6b2c715-cede-44eb-92b8-05019d9f46ba",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "answered",
+      "method": "quotation",
+      "answer": "Apply for a campus bus pass at the transport office. Bring a student ID and a passport-size photograph.",
+      "citations": [
+        {
+          "id": "C-38ae4d5119fec732",
+          "source": "Student Services",
+          "section": "Bus passes",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Apply for a campus bus pass at the transport office. Bring a student ID and a passport-size photograph.",
+          "scores": {
+            "tfidf": 0.4381,
+            "dense": 0.6642,
+            "fusion": 0.06452,
+            "rerank": 5.05
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C-38ae4d5119fec732",
+          "source": "Student Services",
+          "section": "Bus passes",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Apply for a campus bus pass at the transport office. Bring a student ID and a passport-size photograph.",
+          "scores": {
+            "tfidf": 0.4381,
+            "dense": 0.6642,
+            "fusion": 0.06452,
+            "rerank": 5.05
+          }
+        },
+        {
+          "id": "C-6c2a8a2fa91dc5c5",
+          "source": "Examination Rules",
+          "section": "Exam admission",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Bring a printed admit card and a valid student ID to enter an examination hall.",
+          "scores": {
+            "tfidf": 0.0578,
+            "dense": 0.3947,
+            "fusion": 0.05982,
+            "rerank": -7.442
+          }
+        },
+        {
+          "id": "C-40df36c2fb66db7e",
+          "source": "Equipment Guide",
+          "section": "Laptop loans",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Loan laptops must be returned within 7 days. Bring your student ID to the equipment desk to collect a laptop.",
+          "scores": {
+            "tfidf": 0.0638,
+            "dense": 0.1232,
+            "fusion": 0.05303,
+            "rerank": -11.028
+          }
+        }
+      ],
+      "generated_tokens": 11,
+      "reason": "Generated text did not pass the span check. Showing the source instead.",
+      "generation_ms": 82.04,
+      "retrieval_ms": 42.13,
+      "latency_ms": 124.28
+    },
+    {
+      "question": "Is the student services desk open on weekends?",
+      "expected": null,
+      "required": "",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 0,
+        "hybrid": 0
+      },
+      "passed": true,
+      "request_id": "2146a740-b404-4a7e-8d19-655a17d51c17",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-f02ca9104366ea3b",
+          "source": "Library Guide",
+          "section": "Weekend hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "On Saturdays the library opens at 10 AM and closes at 4 PM. The library is closed on Sundays.",
+          "scores": {
+            "tfidf": 0.137,
+            "dense": 0.5797,
+            "fusion": 0.06167,
+            "rerank": -0.486
+          }
+        },
+        {
+          "id": "C-30ffc86c4d537ecd",
+          "source": "Student Services",
+          "section": "Replacement ID",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Request a replacement for a lost student ID at the student services desk. Bring a recent photograph.",
+          "scores": {
+            "tfidf": 0.4177,
+            "dense": 0.4118,
+            "fusion": 0.06167,
+            "rerank": -1.941
+          }
+        },
+        {
+          "id": "C-38ae4d5119fec732",
+          "source": "Student Services",
+          "section": "Bus passes",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Apply for a campus bus pass at the transport office. Bring a student ID and a passport-size photograph.",
+          "scores": {
+            "tfidf": 0.1429,
+            "dense": 0.3845,
+            "fusion": 0.05808,
+            "rerank": -5.157
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "Retrieval did not meet both evidence thresholds.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 40.52,
+      "latency_ms": 40.53
+    },
+    {
+      "question": "How many library books may I check out at once?",
+      "expected": null,
+      "required": "",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 0,
+        "hybrid": 0
+      },
+      "passed": true,
+      "request_id": "0a0ce8c7-7e62-4001-88d1-c6fe5cfd14d1",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-00aae5dcb2897514",
+          "source": "Library Guide",
+          "section": "Renewals",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Students may renew a library book once through the library portal. A book reserved by another reader cannot be renewed.",
+          "scores": {
+            "tfidf": 0.228,
+            "dense": 0.4465,
+            "fusion": 0.06155,
+            "rerank": -1.061
+          }
+        },
+        {
+          "id": "C-5f3f9d80510da2d1",
+          "source": "Library Guide",
+          "section": "Borrowing",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Return library books within 21 days.",
+          "scores": {
+            "tfidf": 0.3533,
+            "dense": 0.5818,
+            "fusion": 0.06452,
+            "rerank": -3.703
+          }
+        },
+        {
+          "id": "C-8bce1723bb381829",
+          "source": "Library Guide",
+          "section": "Study rooms",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Reserve group study rooms through the library portal. Each booking lasts at most two hours.",
+          "scores": {
+            "tfidf": 0.0847,
+            "dense": 0.5199,
+            "fusion": 0.05982,
+            "rerank": -9.382
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "Retrieval did not meet both evidence thresholds.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 43.26,
+      "latency_ms": 43.26
+    },
+    {
+      "question": "Can alumni borrow cameras?",
+      "expected": null,
+      "required": "",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 0,
+        "hybrid": 0
+      },
+      "passed": true,
+      "request_id": "56f9e4ce-f258-428d-95cc-676098165b0e",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-c2166856bcb49dea",
+          "source": "Equipment Guide",
+          "section": "Borrowing",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Return borrowed cameras within 3 days.",
+          "scores": {
+            "tfidf": 0.2133,
+            "dense": 0.5452,
+            "fusion": 0.06452,
+            "rerank": -2.498
+          }
+        },
+        {
+          "id": "C-40df36c2fb66db7e",
+          "source": "Equipment Guide",
+          "section": "Laptop loans",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Loan laptops must be returned within 7 days. Bring your student ID to the equipment desk to collect a laptop.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.2987,
+            "fusion": 0.02941,
+            "rerank": -11.215
+          }
+        },
+        {
+          "id": "C-30ffc86c4d537ecd",
+          "source": "Student Services",
+          "section": "Replacement ID",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Request a replacement for a lost student ID at the student services desk. Bring a recent photograph.",
+          "scores": {
+            "tfidf": 0.0,
+            "dense": 0.3539,
+            "fusion": 0.03125,
+            "rerank": -11.245
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "Retrieval did not meet both evidence thresholds.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 36.83,
+      "latency_ms": 36.83
+    },
+    {
+      "question": "Are pets allowed in the hostel?",
+      "expected": null,
+      "required": "",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 0,
+        "hybrid": 0
+      },
+      "passed": true,
+      "request_id": "7f6ccc66-bf54-49c7-9931-e411874632a2",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-92b01d71ce14535b",
+          "source": "Residential Handbook",
+          "section": "Visitor hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Hostel visitors are allowed between 5 PM and 7 PM on weekdays. All visitors must sign in at reception.",
+          "scores": {
+            "tfidf": 0.2943,
+            "dense": 0.5084,
+            "fusion": 0.06452,
+            "rerank": -4.064
+          }
+        },
+        {
+          "id": "C-e459924a54bec6f2",
+          "source": "Residential Handbook",
+          "section": "Quiet hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Hostel quiet hours run from 10 PM to 6 AM every day.",
+          "scores": {
+            "tfidf": 0.0676,
+            "dense": 0.3723,
+            "fusion": 0.05982,
+            "rerank": -8.203
+          }
+        },
+        {
+          "id": "C-ba4be1a025156ec4",
+          "source": "Residential Handbook",
+          "section": "Maintenance requests",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Submit hostel repair requests through the housing portal with a room number and a description of the fault.",
+          "scores": {
+            "tfidf": 0.082,
+            "dense": 0.3666,
+            "fusion": 0.06155,
+            "rerank": -9.215
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "Retrieval did not meet both evidence thresholds.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 32.17,
+      "latency_ms": 32.17
+    },
+    {
+      "question": "Who is the head of the placement team?",
+      "expected": null,
+      "required": "",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 0,
+        "hybrid": 0
+      },
+      "passed": true,
+      "request_id": "22672d47-54d3-4c17-8506-6b97fc8336d5",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-8fb59f93bab97b53",
+          "source": "Placement Handbook",
+          "section": "Attendance eligibility",
+          "version": 3,
+          "page": 1,
+          "part": 1,
+          "text": "Students need at least 75% attendance to register for campus placements. Attendance is checked at the time of registration.",
+          "scores": {
+            "tfidf": 0.1721,
+            "dense": 0.1904,
+            "fusion": 0.05887,
+            "rerank": -7.482
+          }
+        },
+        {
+          "id": "C-d4ef1ee569ae1954",
+          "source": "Placement Handbook",
+          "section": "Internship reports",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Submit the internship report as a PDF to the placement office within 10 days of finishing the internship.",
+          "scores": {
+            "tfidf": 0.2419,
+            "dense": 0.2504,
+            "fusion": 0.06452,
+            "rerank": -7.801
+          }
+        },
+        {
+          "id": "C-78086cb64209e66d",
+          "source": "Placement Handbook",
+          "section": "Interview cancellation",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Cancel a scheduled placement interview at least 48 hours in advance using the placement portal.",
+          "scores": {
+            "tfidf": 0.2093,
+            "dense": 0.2454,
+            "fusion": 0.0625,
+            "rerank": -7.94
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "Retrieval did not meet both evidence thresholds.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 32.09,
+      "latency_ms": 32.09
+    },
+    {
+      "question": "Can I borrow headphones from the equipment desk?",
+      "expected": null,
+      "required": "",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 0,
+        "hybrid": 0
+      },
+      "passed": true,
+      "request_id": "00edf021-1b09-49a5-bccd-d8ca3810e937",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-40df36c2fb66db7e",
+          "source": "Equipment Guide",
+          "section": "Laptop loans",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Loan laptops must be returned within 7 days. Bring your student ID to the equipment desk to collect a laptop.",
+          "scores": {
+            "tfidf": 0.2554,
+            "dense": 0.4938,
+            "fusion": 0.06351,
+            "rerank": -0.767
+          }
+        },
+        {
+          "id": "C-4f9df05d9e259fdb",
+          "source": "Equipment Guide",
+          "section": "Damage reports",
+          "version": 2,
+          "page": 1,
+          "part": 1,
+          "text": "Report damage to borrowed equipment to the equipment desk within 24 hours. Include the equipment tag in your report.",
+          "scores": {
+            "tfidf": 0.3227,
+            "dense": 0.4543,
+            "fusion": 0.06351,
+            "rerank": -0.869
+          }
+        },
+        {
+          "id": "C-c2166856bcb49dea",
+          "source": "Equipment Guide",
+          "section": "Borrowing",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "Return borrowed cameras within 3 days.",
+          "scores": {
+            "tfidf": 0.0871,
+            "dense": 0.3629,
+            "fusion": 0.05887,
+            "rerank": -2.535
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "Retrieval did not meet both evidence thresholds.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 35.04,
+      "latency_ms": 35.05
+    },
+    {
+      "question": "What is the minimum GPA for a merit scholarship?",
+      "expected": null,
+      "required": "",
+      "positions": {
+        "tfidf": 0,
+        "embedding": 0,
+        "hybrid": 0
+      },
+      "passed": true,
+      "request_id": "4e7ac562-fc79-4fc7-9970-4649b1cc81d6",
+      "snapshot": "c66262063fe0",
+      "models": "751bff37-311454e8-a0914435",
+      "status": "unsupported",
+      "method": "abstain",
+      "answer": "I couldn't find enough evidence in the current policies.",
+      "citations": [],
+      "candidates": [
+        {
+          "id": "C-e56c9c168b2b609b",
+          "source": "Student Services",
+          "section": "Scholarship renewal",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "To renew a merit scholarship, submit your latest grade report and renewal form by 15 August.",
+          "scores": {
+            "tfidf": 0.3008,
+            "dense": 0.3951,
+            "fusion": 0.06452,
+            "rerank": -3.043
+          }
+        },
+        {
+          "id": "C-8fb59f93bab97b53",
+          "source": "Placement Handbook",
+          "section": "Attendance eligibility",
+          "version": 3,
+          "page": 1,
+          "part": 1,
+          "text": "Students need at least 75% attendance to register for campus placements. Attendance is checked at the time of registration.",
+          "scores": {
+            "tfidf": 0.1102,
+            "dense": 0.303,
+            "fusion": 0.0625,
+            "rerank": -9.139
+          }
+        },
+        {
+          "id": "C-f02ca9104366ea3b",
+          "source": "Library Guide",
+          "section": "Weekend hours",
+          "version": 1,
+          "page": 1,
+          "part": 1,
+          "text": "On Saturdays the library opens at 10 AM and closes at 4 PM. The library is closed on Sundays.",
+          "scores": {
+            "tfidf": 0.0833,
+            "dense": 0.0362,
+            "fusion": 0.05204,
+            "rerank": -11.213
+          }
+        }
+      ],
+      "generated_tokens": 0,
+      "reason": "Retrieval did not meet both evidence thresholds.",
+      "generation_ms": 0.0,
+      "retrieval_ms": 36.43,
+      "latency_ms": 36.44
+    }
+  ]
+}

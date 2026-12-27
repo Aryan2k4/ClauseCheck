@@ -1,0 +1,5 @@
+# Disposable CI environment only. The normal compose file publishes no database port.
+services:
+  db:
+    ports:
+      - "127.0.0.1:54928:5432"
