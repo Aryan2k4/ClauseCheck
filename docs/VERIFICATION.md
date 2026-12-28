@@ -16,7 +16,7 @@ This is a local university capstone. The normal installation runs one HTTPS Fast
 |---|---|
 | Clean local Git checkout | Generated its own secrets, checked model digests and started a dedicated Compose project with fresh volumes, migrations, sample data, local TLS, Redis and PostgreSQL. The Docker build reused cached base and dependency layers. |
 | Main local deployment | The final image passed the Compose health checks. Verified HTTPS with the local certificate, the five browser assets against the source files, anonymous denial of the user directory, administrator sign-in, OpenAPI access, 22 published demo sections from 24 stored revisions and denial after logout. The hosted probe also worked against this local endpoint with an explicit test trust file. |
-| Python suite | 122 tests and 53 subtests passed. One Starlette warning concerns the TestClient transport and the future switch from httpx to httpx2. |
+| Python suite | 128 tests and 53 subtests passed. One Starlette warning concerns the TestClient transport and the future switch from httpx to httpx2. |
 | Permission and lifecycle tests | Guest rejection, student-only registration, role checks, expiry, reset reuse, wrong origin or token, owner and workspace isolation, hidden drafts, staff-only rules, publication conflicts, failed extraction and stale conversation context passed. |
 | PostgreSQL integration | In a disposable schema the suite verified rollback of a conflicting publication, safe duplicate submission, restart, retrieval of revision 3 and query accounting. |
 | Browser workflows | Playwright with Edge completed the same student, manager and administrator exercise on local SQLite and the clean Compose deployment. Tested mobile and desktop widths, dark mode, Escape to dismiss a source, registration, login, logout, access changes, asking, rating, escalation and notification, publishing, feedback, audit and saved evaluation. |
@@ -59,6 +59,10 @@ docker compose -p cc-check -f compose.yaml -f deploy/ci.yaml stop
 ```
 
 Use a fresh project name and fresh local configuration for another clean run. Close that test shell before starting the normal installation so its environment overrides do not carry across. The OCR check was a separate end-to-end experiment. Reproduce it in the disposable workspace with a legible English image-only PDF. First confirm the timeline and that a student cannot read the draft, then publish, ask a question and check the original page.
+
+## Desktop and hosted certificate update
+
+The local browser visited the sign-in page without accepting a security warning. An Edge test using normal certificate settings completed sign-in, verified both secure cookies, opened Sources and signed out. Unexpected Host, cross-site and foreign Origin requests were rejected. The site was rebuilt and the checks repeated. The six added TLS and viewer tests bring the total to 128. The container accepted a matching certificate with an explicitly trusted test file and rejected the unrelated host and an untrusted issuer. The hosted configuration lists only the database, Redis and app services. A live public domain still needs DNS, a matching trusted certificate and a separate public smoke test.
 
 ## What broke during verification
 

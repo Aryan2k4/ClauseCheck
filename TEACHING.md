@@ -1,6 +1,6 @@
 # Learn ClauseCheck by following one question
 
-Start with the running app at https://localhost:8771/ after signing in with the fictional demo enabled. Keep this guide beside it. If you are studying on a tablet, read the examples and predict the outputs on paper. The application runs on your computer.
+Start with the running app at http://127.0.0.1:8772/ after signing in with the fictional demo enabled. Keep this guide beside it. If you are studying on a tablet, read the examples and predict the outputs on paper. The application runs on your computer.
 
 ## Your first 40 minutes
 

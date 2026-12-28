@@ -2,7 +2,7 @@
 
 The original challenge run passed **16 of 18** questions. It declined two questions for which the library contained an answer. The current run passed **18 of 18**, including seven correct refusals. The queries, expected sections and required phrases stayed the same. These are regression results on fictional guides. New questions still need independent evaluation.
 
-As a manager, open [Evaluation](https://localhost:8771/#evaluation) and switch between **Challenge before** and **Advanced challenge**. Expand a case to read the saved result. **Try this question** runs a fresh query against your current documents and models.
+As a manager, open [Evaluation](http://127.0.0.1:8772/#evaluation) and switch between **Challenge before** and **Advanced challenge**. Expand a case to read the saved result. **Try this question** runs a fresh query against your current documents and models.
 
 | Run | Purpose | Supported questions passed | Unsupported questions declined | Total |
 |---|---|---:|---:|---:|

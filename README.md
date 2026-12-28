@@ -17,7 +17,17 @@ docker compose up -d --build --wait --wait-timeout 240
 docker compose ps
 ```
 
-Open [the campus portal](https://localhost:8771/) using exactly that host. The default local-only certificate is self-signed. Check that the host is localhost and compare the certificate to the one returned by `docker compose exec app cat /data/local.crt` before allowing a local exception. Never install it as a trusted root. A hosted instance requires a valid certificate.
+### Local sign-in
+
+With Docker Desktop running, double-click [start.cmd](start.cmd) on Windows. On another platform, after the commands above, use the following local-only setup.
+
+```sh
+python -c "from pathlib import Path; Path('runtime').mkdir(exist_ok=True)"
+docker compose cp app:/data/local.crt runtime/viewer.crt
+docker compose -f compose.yaml -f deploy/desktop.yaml up -d --no-deps --force-recreate --wait viewer
+```
+
+Open [ClauseCheck on this computer](http://127.0.0.1:8772/) in Edge or Chrome. This optional viewer publishes only to the host loopback interface. It uses plain HTTP on the local browser hop and verifies the exact local certificate over TLS inside Docker. The direct HTTPS endpoint on port 8771 still uses a self-signed certificate. No Windows trust changes or browser security exceptions are needed. Keep the viewer off public networks. Close it with `docker compose -f compose.yaml -f deploy/desktop.yaml stop`. Relaunch after any certificate change. A multi-user computer, hostile peers in the Compose network and other untrusted services on the same loopback host are outside this development setup's trust boundary.
 
 1. **Student.** Select Register, use a test email you control and a unique password of 12–128 characters. Sign in. Self-registration creates a student in Campus. Email ownership is not verified. Treat all Campus documents as available to any registrant.
 2. **Administrator.** Open the local, ignored `.env` privately. Use `CC_ADMIN_EMAIL` and the randomly generated `CC_ADMIN_PASSWORD`. Change it under Account. Bootstrap runs only when no admin exists. Changing the variable later will not reset an existing account. Protect the file and database. Do not share screenshots containing secrets.
@@ -39,7 +49,7 @@ python -m venv .venv
 .venv\Scripts\python.exe run_local.py
 ```
 
-On Linux or macOS substitute `.venv/bin/python`. SQLite stores its own accounts, documents and history in `runtime/campus.db`. English Tesseract must be on PATH to read scans outside Docker. Keep the same edition for subsequent work. To change the local port, change both `CC_PORT` and `CC_ORIGIN` in the local file. An expired local certificate needs a replacement certificate/key pair.
+On Linux or macOS substitute `.venv/bin/python`. SQLite stores its own accounts, documents and history in `runtime/campus.db`. English Tesseract must be on PATH to read scans outside Docker. Keep the same edition for subsequent work. To change the local port, change both `CC_PORT` and `CC_ORIGIN` in the local file. The generated local certificate renews on startup when seven days remain. After starting the SQLite server, run python local_portal.py in a second terminal in the project folder to use the local viewer.
 
 ### Earlier versions
 
@@ -116,7 +126,7 @@ Dashed lines are logical relationships. Status changes carry a shared entity UUI
 | CC_SEED_DEMO | 1 to seed an empty public workspace. |
 | CC_TLS_CERT, CC_TLS_KEY | Supply a trusted pair outside a local demonstration. |
 
-Use the browser's Network tab to trace requests. An authenticated administrator can open [the OpenAPI schema](https://localhost:8771/openapi.json). Start with `GET /api/session`. A client retains both cookies and sends `X-CSRF-Token` from the response on every POST, including login. Replace the nonce after login. List routes use offset and limit. The normalized error body includes detail, status and request ID. HTTP 200 with unsupported means a valid request without sufficient evidence.
+Use the browser's Network tab to trace requests. An authenticated administrator can open [the OpenAPI schema](http://127.0.0.1:8772/openapi.json). Start with `GET /api/session`. A client retains both cookies and sends `X-CSRF-Token` from the response on every POST, including login. Replace the nonce after login. List routes use offset and limit. The normalized error body includes detail, status and request ID. HTTP 200 with unsupported means a valid request without sufficient evidence.
 
 ## Reproduction and CI
 
@@ -143,3 +153,5 @@ The four current evaluation sets contain 79 authored questions. The evaluator ch
 ## Hosting
 
 [Hosted Compose override](deploy/hosted.yaml) is for an authorised Linux host with DNS, firewall, backups, encrypted storage and a certificate. Set `CC_ORIGIN` to your HTTPS domain and `CC_TLS_DIRECTORY` to an absolute directory containing fullchain.pem and privkey.pem readable by UID 10001. Run `docker compose -f compose.yaml -f deploy/hosted.yaml config --quiet` then the same command with `up -d --build --wait` replacing `config --quiet`. It publishes port 443, disables the sample seed and batch credential and mounts the certificate directory read-only. Start with a **fresh** project and database. Turning off seeding does not erase earlier examples. Evaluate institutional access requirements before exposing self-registration. No public instance is provisioned by these files.
+
+The hosted override deliberately excludes the desktop viewer. Use a DNS name and matching full certificate chain from a trusted issuer. At startup a local TLS handshake verifies server name, validity, chain and private key before the app serves public traffic. A localhost origin or incomplete pair stops startup. The live health check repeats certificate validation. Renew through the certificate provider and recreate the app container to reload updated files. Monitor expiry separately. Do not copy the local .env, database or private keys to your public repository.

@@ -34,3 +34,7 @@ Data crosses browser → HTTPS → permission checks → scoped SQL → local in
 ## Design references
 
 The password cost and verifier design were checked against the [OWASP password storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). Cookie scope and revocation are informed by the [session management guidance](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). The request token design follows the [CSRF guidance](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html). The upload layers follow the [file upload guidance](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html). These references do not constitute a security certification.
+
+## Optional single-user desktop viewer
+
+The desktop override publishes HTTP on host loopback only. It forwards to a fixed local HTTPS server, checks the public certificate copied from the app, and preserves the Secure cookie flags. Use a Chromium browser on a private computer. Local HTTP is not encrypted. Untrusted processes, browsers, extensions or peer containers on the same machine can be a risk. The viewer checks the browser Host and Origin and rejects cross-site requests. Only the public certificate is mounted. Never expose, forward or tunnel this port. The public deployment uses the hosted override alone. See [MDN cookie behaviour on localhost](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie).

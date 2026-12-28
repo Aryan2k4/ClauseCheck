@@ -5,7 +5,10 @@ python configure.py || goto error
 docker info >nul 2>nul
 if errorlevel 1 goto portable
 docker compose up -d --build --wait --wait-timeout 240 || goto error
-echo Open the CC_ORIGIN from .env in your browser.
+if not exist runtime mkdir runtime
+docker compose cp app:/data/local.crt runtime/viewer.crt || goto error
+docker compose -f compose.yaml -f deploy/desktop.yaml up -d --no-deps --force-recreate --wait --wait-timeout 90 viewer || goto error
+echo Open http://127.0.0.1:8772/ on this computer.
 pause
 exit /b 0
 :portable

@@ -1,0 +1,26 @@
+# Optional local browser entry point only. Never include this file in hosted deployments.
+services:
+  viewer:
+    image: python:3.13-slim
+    command: ["python", "-B", "/viewer.py"]
+    user: "10001:10001"
+    environment:
+      CC_LOCAL_VIEWER: compose
+      CC_ORIGIN: ${CC_ORIGIN:-https://localhost:8771}
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8772:8772"
+    volumes:
+      - ./local_portal.py:/viewer.py:ro
+      - ./runtime/viewer.crt:/trust/local.crt:ro
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8772/api/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s

@@ -6,6 +6,7 @@ services:
     volumes:
       - ${CC_TLS_DIRECTORY:?Set an absolute TLS directory}:/run/campus-tls:ro
     environment:
+      CC_HOSTED: "1"
       CC_SEED_DEMO: "0"
       CC_ADMIN_TOKEN: ""
       CC_TLS_CERT: /run/campus-tls/fullchain.pem
