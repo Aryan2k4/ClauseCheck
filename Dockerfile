@@ -5,8 +5,15 @@ RUN apt-get -o Acquire::Retries=4 update && apt-get install -y --no-install-reco
 COPY requirements.txt ./
 RUN python -m pip install --no-cache-dir --retries 7 --timeout 120 -r requirements.txt
 COPY models.lock.json fetch_models.py ./
-RUN python fetch_models.py && mkdir -p /data && chown 10001 /data
-COPY . .
+RUN mkdir -p /data /models && chown 10001 /data && python -u fetch_models.py
+# Keep the runtime image limited to the portal, migration files and public demo reports.
+COPY run_local.py seed_demo.py policies.py alembic.ini ./
+COPY clausecheck/ ./clausecheck/
+COPY migrations/ ./migrations/
+COPY reports/ ./reports/
+COPY web/index.html web/theme.js web/app.js web/style.css web/mark.svg web/dm-sans.woff2 web/DM-Sans-LICENSE.txt ./web/
+RUN test -s run_local.py && test -s web/app.js && test -s web/index.html && test -s migrations/env.py \
+    && python -c "from clausecheck.api import app; from clausecheck.models import load_models; load_models()"
 USER 10001
 EXPOSE 8000
 CMD ["python","run_local.py"]
