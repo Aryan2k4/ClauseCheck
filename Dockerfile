@@ -11,8 +11,9 @@ COPY run_local.py seed_demo.py policies.py alembic.ini ./
 COPY clausecheck/ ./clausecheck/
 COPY migrations/ ./migrations/
 COPY reports/ ./reports/
+COPY deploy/probe.py ./deploy/
 COPY web/index.html web/theme.js web/app.js web/style.css web/mark.svg web/dm-sans.woff2 web/DM-Sans-LICENSE.txt ./web/
-RUN test -s run_local.py && test -s web/app.js && test -s web/index.html && test -s migrations/env.py \
+RUN test -s run_local.py && test -s web/app.js && test -s web/index.html && test -s migrations/env.py && test -s deploy/probe.py \
     && python -c "from clausecheck.api import app; from clausecheck.models import load_models; load_models()"
 USER 10001
 EXPOSE 8000

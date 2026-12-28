@@ -1,6 +1,6 @@
 # Learn ClauseCheck from the first Python dictionary to a project viva
 
-Use the [startup instructions](../README.md) once. All policy facts here belong to the fictional Campus demonstration. Do not apply the percentages or deadlines to a real university.
+Use the [startup instructions](../README.md) once. The local site opens on the computer running it. You can also read this guide offline on a tablet. All policy facts here belong to the fictional Campus demonstration. Do not apply the percentages or deadlines to a real university.
 
 ## What problem are you solving?
 
@@ -127,7 +127,7 @@ print(shelf.titles())
 
 This prints the two guide names in alphabetical order. A class describes behaviour. An instance holds its own state. `__init__` sets the initial attributes. `self` is the particular instance receiving a method call. `shelf.titles()` is equivalent here to `Shelf.titles(shelf)`. In the actual project, `Catalogue` keeps a database connection manager and models. `Index` keeps one set of passages, the search matrix and a planner. The separation lets one running application serve different authorised collections.
 
-## Lesson 3 · Follow one request from your tablet to SQL
+## Lesson 3 · Follow one request from the browser to SQL
 
 A browser is the **client**. The **server** is the Python program listening for requests. An **endpoint** is a method and a path such as `POST /api/ask`. JSON is a text format for structured values. A database is where information survives closing the browser.
 
@@ -262,7 +262,7 @@ python evaluate.py --split challenge --output runtime/my-challenge.json
 1. A unit test checks a small helper like a strict comparison. An integration test makes several parts work together, such as HTTP, SQL and a session. A permission test proves that another account cannot read or change your record. An end-to-end test drives a real browser through the screens.
 2. Compare [the historical failures](../reports/challenge-before.json) with [the rerun](../reports/challenge.json). One relevant study-room passage had a weak pair score. A separate reader recovered the evidence. Another question referred indirectly to a lost password. Subject resolution improved retrieval. Adding an exact response for a benchmark question would conceal both underlying problems.
 3. A rank measures where a section appears. Top-three recall counts the fraction of supported questions whose right section appears in the first three. Mean reciprocal rank averages 1 divided by the correct rank. For ranks 1, 2 and missing the mean is `(1 + 0.5 + 0) / 3 = 0.5`. Check what each evaluator actually counts.
-4. A correct section can still yield a wrong answer. The evaluator also checks required fragments, refusals and citation provenance. Compare 52 supported cases and 27 unsupported cases across the four current sets. All 79 passed this recorded run. These are small authored examples from a known corpus. The additional set was not independently blinded. A p95 time is a percentile, not a promise about every request.
+4. A correct section can still yield a wrong answer. The evaluator also checks required fragments, refusals and citation provenance. Compare 52 supported cases and 27 unsupported cases across the four current sets. All 79 passed this recorded run. These are small authored examples from a known corpus. The additional set was not independently blinded. A p95 time describes the 95th percentile of the measured requests. Slower requests can still occur.
 5. When a question fails, write down the exact wording and authorised snapshot. Inspect the planned parts, retrieved candidates, chosen citation and missing attribute. Decide if the issue is extraction, permissions, ranking, evidence or presentation. Add a test before changing the smallest relevant component. Repeat all sets and count false answers separately.
 
 **Design a stronger evaluation.** Ask independent staff to label a new, consented corpus before running inference. Include paraphrases, misspellings, unsupported details, stale revisions, contradictory conditions and role changes. Keep the final holdout hidden from tuning. Measure evidence completeness and wrong-answer rate as well as speed. Benchmark cold startup, warm retrieval and full response latency separately.
@@ -395,7 +395,7 @@ It scores potential start and end positions within the provided passage and comp
 
 **18. Can the model invent a citation?**
 
-Citations are built from indexed passage metadata, not typed by a generator. Tests check text, identity, revision, section, chunk and page. A correct reference can still be irrelevant or omit an exception, so provenance alone does not establish correctness.
+The service builds citations directly from indexed passage metadata. Tests check text, identity, revision, section, chunk and page. A correct reference can still be irrelevant or omit an exception, so provenance alone does not establish correctness.
 
 **19. How do you answer a multi-part question?**
 
