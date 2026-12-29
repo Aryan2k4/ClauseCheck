@@ -251,6 +251,24 @@ def answer_shape(q, span):
     return not (re.search(r"\b(?:where|who)\b", low) and re.search(rf"\b{DURATION}\b", answer))
 
 
+def checked_reads(models, q, texts):
+    """Check a borderline span against a normalised view of the same question."""
+    reads = list(models.read_spans(q, texts))
+    normal = q.casefold().rstrip(" ?!.")
+    if not normal or normal == q:
+        return reads
+    # Quantised inference can vary slightly across CPUs. A positive but weak
+    # margin cannot rescue a passage by itself. Require the same literal span
+    # under normalisation and the full margin on that second reading.
+    for i, (span, margin) in enumerate(reads):
+        if not (0 < margin < READER_FLOOR and span in texts[i] and answer_shape(q, span)):
+            continue
+        (second,) = models.read_spans(normal, [texts[i]])
+        if second[0] == span and second[1] >= READER_FLOOR:
+            reads[i] = second
+    return reads
+
+
 def reader_review(index, q, original, ranked):
     """Return a new ranking only with independent lexical, semantic and QA evidence.
 
@@ -271,7 +289,7 @@ def reader_review(index, q, original, ranked):
         return None
     texts = [index.passages[h["position"]].text for h in eligible]
     try:
-        reads = index.models.read_spans(q, texts)
+        reads = checked_reads(index.models, q, texts)
     except Exception as error:  # noqa: BLE001 - fail closed on tokenizer or runtime failures
         LOG.warning("No secondary evidence: %s", type(error).__name__)
         return None

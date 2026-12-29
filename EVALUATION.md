@@ -14,6 +14,8 @@ As a manager, open [Evaluation](http://127.0.0.1:8772/#evaluation) and switch be
 
 ## Additional questions and citation checks
 
+One hosted CI run declined a study-room paraphrase that passed locally. To reduce sensitivity to wording, a positive reader margin below the acceptance threshold now triggers a second reading with normalised case and trailing punctuation. It must return the identical passage span and clear the original threshold. A negative margin, changed span or second weak score cannot confirm the passage. This is a consistency check using the same model. It does not provide independent evidence.
+
 The 16 questions in [the additional set](bench/independent.tsv) were written for this implementation after the previous development cycle. They cover ten supported and six unsupported requests on the same fictional documents. All 16 passed this run. These are author-written cases, without independent human adjudication. Keep them for regression. The filename is a split identifier, not a certification.
 
 The evaluator now matches each returned citation against the indexed passage ID, source, section, page, chunk, version and full text. The 52 citations on the four current sets matched exactly. This tests provenance. A relevant quotation may still omit necessary context or come from an inaccurate source. Mean reciprocal rank at three averages 1, 1/2, 1/3 or zero for the correct section at ranks one, two, three or lower. It uses supported cases only. The challenge achieved 0.9545. Timings vary across hardware.

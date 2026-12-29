@@ -6,6 +6,32 @@ from clausecheck.models import load_models
 from clausecheck.storage import Repository
 
 
+@pytest.mark.parametrize(
+    "initial,second,expected",
+    [
+        (0.81, ("gate A", 1.8), 1.8),
+        (0.81, ("gate B", 1.8), 0.81),
+        (0.81, ("gate A", 0.95), 0.81),
+        (-0.2, ("gate A", 2.0), -0.2),
+        (1.4, ("gate A", 1.7), 1.4),
+    ],
+)
+def test_borderline_span_confirmation(initial, second, expected):
+    from clausecheck.evidence import checked_reads
+
+    class Reader:
+        def read_spans(self, question, texts):
+            assert texts == ["Use gate A for entry and gate B for exit."]
+            if question == "Where do I enter?":
+                return [("gate A", initial)]
+            assert question == "where do i enter"
+            return [second]
+
+    assert checked_reads(
+        Reader(), "Where do I enter?", ["Use gate A for entry and gate B for exit."]
+    ) == [("gate A", expected)]
+
+
 @pytest.fixture(scope="module")
 def index():
     db = Repository("sqlite://")
