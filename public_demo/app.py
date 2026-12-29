@@ -19,6 +19,7 @@ from clausecheck.corpus import SEED
 from clausecheck.documents import INDEX_VERSION, chunk, digest
 from clausecheck.models import Models
 from fetch_models import MODEL_SET, ROOT
+from public_demo.desk import TopicExpired, Topics, compare_versions
 
 ASSETS = Path(__file__).parent / "site"
 
@@ -38,6 +39,7 @@ def build_index():
 @asynccontextmanager
 async def lifespan(app):
     app.state.index = build_index()
+    app.state.topics = Topics(app.state.index)
     app.state.slot = BoundedSemaphore(1)
     app.state.requests = deque()
     yield
@@ -100,9 +102,22 @@ async def sources():
     return [asdict(row) for row in app.state.index.passages]
 
 
+@app.get("/api/revisions/{passage_id}")
+async def revisions(passage_id: str):
+    current = app.state.topics.active.get(passage_id)
+    if current is None:
+        raise HTTPException(404, "Choose a current sample source.")
+    return {
+        "id": current.id,
+        "version": current.version,
+        "previous": compare_versions(current, SEED),
+    }
+
+
 class Question(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, strict=True)
     question: str = Field(min_length=1, max_length=500)
+    context: str | None = Field(default=None, pattern=r"^[a-zA-Z0-9_-]{32}$")
 
 
 @app.post("/api/ask")
@@ -115,8 +130,15 @@ async def ask(item: Question):
         raise HTTPException(429, "The demo is busy. Try again shortly.", headers={"Retry-After": "5"})
     state.requests.append(now)
     try:
+        interpreted, planner = state.topics.expand(state.index, item.question, item.context, now)
         # Zero generation budget. Keep interpretation, clarification and citation checks.
-        return await run_in_threadpool(state.index.ask, item.question, timeout=0)
+        result = await run_in_threadpool(state.index.ask, interpreted, timeout=0)
+        result.update(interpreted=interpreted, planner=planner)
+        for part in result.get("parts", [result]):
+            state.topics.offer(state.index, part, part.get("question", interpreted), time.monotonic())
+        return result
+    except TopicExpired as err:
+        raise HTTPException(409, str(err)) from err
     except ValueError as err:
         raise HTTPException(422, "Use up to eight short questions in plain English.") from err
     finally:

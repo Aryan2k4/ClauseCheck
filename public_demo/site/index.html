@@ -39,6 +39,7 @@
           supported answer links to the rule behind it.
         </p>
         <form id="form">
+          <div id="context" hidden></div>
           <label for="q">Your question</label>
           <textarea
             required
@@ -78,6 +79,16 @@
       <aside>
         <h2>Policy library</h2>
         <p class="note" id="stats">Loading current policies…</p>
+        <label class="filter"
+          >Find a rule
+          <input
+            type="search"
+            id="filter"
+            placeholder="Search guides and passages"
+            autocomplete="off"
+            maxlength="80"
+          />
+        </label>
         <div id="library"></div>
         <details>
           <summary>How are answers checked?</summary>
@@ -91,6 +102,11 @@
             The public edition uses only these sample guides. The full portal
             includes sign-in, document review, escalation and an optional
             language model.
+          </p>
+          <p>
+            Choose a topic below an answer to ask a follow-up. Every new
+            question searches the current guides again. The topic expires after
+            ten minutes or when the demo restarts.
           </p>
         </details>
       </aside>

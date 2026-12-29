@@ -8,7 +8,14 @@ A university policy desk for students and staff. A student can ask a question in
 
 Ask “How long can I keep a library book and a camera?” and open the two citations. Then try “How long can I keep a library book? What is the late fee?” to see how the service handles missing evidence. The free service may take a minute to start after inactivity.
 
+1. Select **Ask about library book** under the first answer, then ask “Can I renew it?” Repeat with the camera. Only the selected subject carries over. A new search checks whether a renewal rule exists.
+2. Open a citation and expand **Revision history**. The demo highlights words added or removed since an earlier revision. Only the current version enters retrieval.
+3. Expand **Inspect the evidence** to compare the retrieved passages and see which one was cited. A similarity score describes a match, not the probability that the answer is correct.
+4. Choose **Save answer and citations** to download a text record with the question, result, snapshot ID and source passages. The browser produces this file locally. Leave personal information out of demo questions.
+
 The public FastAPI app runs the same question planner, TF-IDF and MiniLM retrieval, cross-encoder reranking, RoBERTa evidence checks and numerical comparisons on a read-only set of fictional guides. It quotes the evidence and skips FLAN generation. It has no connection to private databases, account routes or uploads. Recent ranking results can remain in a bounded memory cache. Use example questions without personal details.
+
+The public demo uses one process. It keeps up to 256 temporary topic references. They expire after ten minutes, a restart, or a snapshot change. If a reference expires, ask the full question again. A user can still select the wrong topic, so the interface displays the rewritten search. For a local browser check, run `python -m tests.demo_browser` after installing the development dependencies, models and Chromium.
 
 To reproduce this public edition locally, run `docker build -f public_demo/Dockerfile -t clausecheck-demo .` and `docker run --rm -p 127.0.0.1:10000:10000 clausecheck-demo`. Open [the demo on this computer](http://127.0.0.1:10000/). Render runs this Dockerfile from the repository root with the readiness check at `/health`. Deploy new commits manually after verification.
 

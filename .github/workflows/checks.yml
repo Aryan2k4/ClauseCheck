@@ -18,6 +18,7 @@ jobs:
           ruff check .
           ruff format --check .
           node --check web/app.js
+          node --check public_demo/site/site.js
           python -m mypy clausecheck
           python -m pip check
           python -m pip_audit --local --progress-spinner off
@@ -38,6 +39,8 @@ jobs:
           PY
       - run: python -m playwright install --with-deps chromium
       - run: python -m tests.browser
+      - name: Public policy desk on mobile and desktop
+        run: python -m tests.demo_browser
       - name: Clean PostgreSQL, Redis, and HTTPS deployment
         run: |
           python configure.py
