@@ -1,6 +1,16 @@
 # ClauseCheck
 
+**[Open the live demo](https://clausecheck-aryan.onrender.com/)** · [Source for the demo](public_demo/) · [Evaluation results](EVALUATION.md)
+
 A university policy desk for students and staff. A student can ask a question in ordinary English, inspect a page-level citation, clarify an ambiguous term or refer a gap to a policy manager. The manager checks a draft before replacing any searchable rule. A campus administrator controls access and reviews the audit trail.
+
+### Try it without an account
+
+Ask “How long can I keep a library book and a camera?” and open the two citations. Then try “How long can I keep a library book? What is the late fee?” to see how the service handles missing evidence. The free service may take a minute to start after inactivity.
+
+The public FastAPI app runs the same question planner, TF-IDF and MiniLM retrieval, cross-encoder reranking, RoBERTa evidence checks and numerical comparisons on a read-only set of fictional guides. It quotes the evidence and skips FLAN generation. It has no connection to private databases, account routes or uploads. Recent ranking results can remain in a bounded memory cache. Use example questions without personal details.
+
+To reproduce this public edition locally, run `docker build -f public_demo/Dockerfile -t clausecheck-demo .` and `docker run --rm -p 127.0.0.1:10000:10000 clausecheck-demo`. Open [the demo on this computer](http://127.0.0.1:10000/). Render runs this Dockerfile from the repository root with the readiness check at `/health`. Deploy new commits manually after verification.
 
 **Start here** · [First lesson and 30 viva answers](docs/LEARNING.md) · [Architecture](docs/ARCHITECTURE.md) · [Threat model](docs/THREAT_MODEL.md) · [Evaluation](EVALUATION.md) · [Verification](docs/VERIFICATION.md)
 
