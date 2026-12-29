@@ -106,6 +106,7 @@ def exercise(browser, base, admin, pwd):
     def sign(p, address, password=loginpass, register=False):
         if register:
             button(p, "Register").click()
+            expect(p.get_by_role("heading", name="Create a student account")).to_be_visible()
             p.get_by_label("Email address").fill(address)
             p.get_by_label("Password", exact=True).fill(password)
             button(p, "Create a student account").click()

@@ -10,8 +10,12 @@ from tokenizers import Tokenizer
 from fetch_models import LOCK, MODEL_DIR, valid
 
 
-def session(folder, filename="model_quantized.onnx"):
+def session(folder, filename="model_quantized.onnx", *, compact=False):
     options = ort.SessionOptions()
+    if compact:
+        options.enable_cpu_mem_arena = False
+        options.enable_mem_pattern = False
+        options.add_session_config_entry("session.disable_prepacking", "1")
     options.intra_op_num_threads = int(os.getenv("CC_THREADS", "2"))
     options.inter_op_num_threads = 1
     return ort.InferenceSession(str(folder / filename), options, providers=["CPUExecutionProvider"])
@@ -37,8 +41,10 @@ def encode(tok, samples):
 
 
 class Models:
-    def __init__(self):
+    def __init__(self, *, extractive_only=False):
         for name, spec in LOCK.items():
+            if extractive_only and name == "flan-t5-small":
+                continue
             for item in spec["files"]:
                 if not valid(MODEL_DIR / name / item["path"].split("/")[-1], item):
                     raise RuntimeError(f"Missing or damaged {name}. Run python fetch_models.py.")
@@ -47,16 +53,17 @@ class Models:
         t5 = MODEL_DIR / "flan-t5-small"
         self.embed_tok = tokenizer(dense, 256, "[PAD]")
         self.cross_tok = tokenizer(cross, 384, "[PAD]")
-        self.gen_tok = tokenizer(t5, 512, "<pad>")
-        self.encoder = session(dense)
-        self.reranker = session(cross)
-        self.reader = session(t5, "encoder_model_quantized.onnx")
-        self.writer = session(t5, "decoder_model_quantized.onnx")
         qa = MODEL_DIR / "roberta-base-squad2-ONNX"
+        self.qa = session(qa, compact=extractive_only)
+        self.encoder = session(dense, compact=extractive_only)
+        self.reranker = session(cross, compact=extractive_only)
+        if not extractive_only:
+            self.gen_tok = tokenizer(t5, 512, "<pad>")
+            self.reader = session(t5, "encoder_model_quantized.onnx")
+            self.writer = session(t5, "decoder_model_quantized.onnx")
         self.qa_tok = Tokenizer.from_file(str(qa / "tokenizer.json"))
         self.qa_tok.enable_padding(pad_id=1, pad_token="<pad>")
         self.qa_tok.enable_truncation(max_length=384)
-        self.qa = session(qa)
 
     def read_spans(self, question, texts):
         """Compare the best contiguous passage span against the no-answer token.

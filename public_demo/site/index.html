@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClauseCheck · Campus policy desk</title>
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/static/site.css" />
+    <script src="/static/site.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/"
+          ><img
+            src="/assets/mark.svg"
+            alt=""
+            width="33"
+            height="33"
+          />ClauseCheck</a
+        >
+        <nav aria-label="Project">
+          <a
+            href="https://github.com/Aryan2k4/ClauseCheck"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Source code <span aria-hidden="true">↗</span></a
+          >
+          <button id="theme" type="button">Dark mode</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section>
+        <div class="label">Campus policy desk <span>Public demo</span></div>
+        <h1>Ask about campus rules</h1>
+        <p class="lead">
+          Check a deadline, compare policies or ask what you need to bring. Each
+          supported answer links to the rule behind it.
+        </p>
+        <form id="form">
+          <label for="q">Your question</label>
+          <textarea
+            required
+            maxlength="500"
+            name="question"
+            id="q"
+            rows="3"
+            placeholder="How long can I keep a library book and a camera?"
+          ></textarea>
+          <div class="row">
+            <span id="count">0 / 500</span
+            ><button class="submit" type="submit">
+              Ask question <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+        <p class="note">
+          These policies are fictional. Leave out names, IDs and personal
+          details.
+        </p>
+        <p id="notice" role="status"></p>
+        <div id="answer" tabindex="-1" hidden></div>
+        <section id="examples">
+          <h2>Try a question</h2>
+          <button>How long can I keep a library book and a camera?</button>
+          <button>
+            I have 74.5% attendance. Can I register for placements?
+          </button>
+          <button>
+            Where can my classmates reserve a place to study together?
+          </button>
+          <button>
+            How long can I keep a library book? What is the late fee?
+          </button>
+        </section>
+      </section>
+      <aside>
+        <h2>Policy library</h2>
+        <p class="note" id="stats">Loading current policies…</p>
+        <div id="library"></div>
+        <details>
+          <summary>How are answers checked?</summary>
+          <p>
+            ClauseCheck combines keyword and meaning-based search, reranks the
+            closest passages, then checks for supporting evidence. The demo
+            quotes the current revision and can compare explicit limits. When a
+            detail is missing, it can leave that part unanswered.
+          </p>
+          <p>
+            The public edition uses only these sample guides. The full portal
+            includes sign-in, document review, escalation and an optional
+            language model.
+          </p>
+        </details>
+      </aside>
+    </main>
+    <dialog aria-labelledby="title">
+      <div class="row">
+        <h2 id="title"></h2>
+        <button id="close" type="button">Close</button>
+      </div>
+      <div id="source"></div>
+    </dialog>
+    <footer class="wrap">
+      ClauseCheck &nbsp; / &nbsp; A project by Aryan Goswami
+    </footer>
+  </body>
+</html>

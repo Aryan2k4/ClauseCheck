@@ -160,8 +160,10 @@ async function api(path, data) {
   }
 }
 function go(page) {
-  if (location.hash === "#" + page) return render();
-  location.hash = page;
+  // Replace the old form before a user or password manager can fill it.
+  // pushState doesn't schedule a second hashchange after this render.
+  if (location.hash !== "#" + page) history.pushState(null, "", "#" + page);
+  return render();
 }
 function appearance() {
   $("#theme").textContent =
